@@ -3,11 +3,12 @@
 The two-step nilpotent Lie algebra of a graph has the vertices and edges as a basis, and the bracket of two adjacent vertices is
 the edge between them. Its homology splits into pieces indexed by weights, and a graph is *granular* if every piece lives in a
 single degree. P. Hanlon, A. Moon and G. Park ([arXiv:2612.37901](https://arxiv.org/abs/2612.37901)) conjecture that cycles are
-granular (Conjecture 6.3) and ask which trees and forests are granular (Problem 6.1). This repository answers both questions.
+granular (Conjecture 6.3), and ask which trees and forests (Problem 6.1) and which graphs (Problem 6.2) are granular. This repository
+proves the conjecture over every field and answers both questions over fields of characteristic zero.
 
 **Paper:** [Granular trees and cycles: Lie algebra homology and exact ground-state degeneracy of the periodic Nicolai
-model](paper/granular-trees-and-cycles.pdf) (10 pages).
-**Lean:** [Main.lean](lean/Granular/Main.lean), [CycleHomology.lean](lean/Granular/CycleHomology.lean),
+model](paper/granular-trees-and-cycles.pdf) (13 pages).
+**Lean:** [Main.lean](lean/Granular/Main.lean), [Classify.lean](lean/Granular/Classify.lean), [CycleHomology.lean](lean/Granular/CycleHomology.lean),
 [Poincare.lean](lean/Granular/Poincare.lean), [Nicolai.lean](lean/Granular/Nicolai.lean),
 [StarChar.lean](lean/Granular/StarChar.lean).
 
@@ -18,6 +19,9 @@ model](paper/granular-trees-and-cycles.pdf) (10 pages).
   component are at distance exactly two.
 - **Trees, characteristic zero.** A tree is granular if and only if it has at most one vertex of degree at least three, or exactly
   two such vertices and their distance is two.
+- **All graphs, characteristic zero.** A graph is granular if and only if all its components are. A connected graph with a cycle is
+  granular if and only if it arises from one of 39 small graphs by replacing certain edges (blue in the figure) by paths of any length.
+  Theorem 16 of the paper is the explicit list: a few infinite families and a few exceptional graphs.
 - **Total homology of cycles.** Over every field the homology of the Lie algebra of the cycle with n vertices has dimension
   2ⁿLₙ + (2ⁿ − 4(−1)ⁿ)/3, where Lₙ is the n-th Lucas number: 36, 116, 364, 1172, 3756, 12116 for n = 3, …, 8.
 - **Homology of cycles in each degree.** Over every field and for n ≥ 3 the polynomial Σₖ dim Hₖ zᵏ of the cycle with n vertices is
@@ -28,6 +32,8 @@ model](paper/granular-trees-and-cycles.pdf) (10 pages).
   linearly independent zero-energy states with f fermions. The total number is the one given above.
 - **Positive characteristic.** In characteristic p the star with 2p − 1 leaves is not granular, so the classification of trees
   needs an assumption on the characteristic.
+
+![The 39 graphs](paper/src/graphs.svg)
 
 | Statement | Paper | Lean 4 |
 | --- | --- | --- |
@@ -40,12 +46,16 @@ model](paper/granular-trees-and-cycles.pdf) (10 pages).
 | Number of ground states of the periodic Nicolai model | Corollary 15 | `nicolai_total` |
 | Classification of forests, characteristic zero | Theorem 2 | `isGranular_forest_iff` |
 | Classification of trees, characteristic zero | Corollary 3 | `isGranular_tree_iff` |
+| Classification of all graphs, characteristic zero | Theorem 16 | `isGranular_iff_classification` |
+| Connected graphs with a cycle, characteristic zero | Theorem 16 | `isGranular_connected_iff` |
+| A graph is granular if and only if its components are, every field | Section 9 | `isGranular_iff_components` |
+| Lengthening legs and long arcs does not matter, every field | Proposition 17 | `LegEnd.gr_iff`, `Run.gr_iff` |
 | Necessity of the condition for forests, every field | Section 6 | `Cx.close_of_gran` |
 | In characteristic p the star with 2p − 1 leaves is not granular | Remark 4 | `not_isGranular_star` |
 
 **Status.** Nothing here has been refereed. Hanlon, Moon and Park had proved that trees with at most one vertex of degree at
 least three are granular, and had confirmed the conjecture for cycles with up to 8 vertices. A search of arXiv, Zenodo, GitHub, the
-web and the literature on the Nicolai model on 24 December 2026 found no earlier answer to the two questions and no earlier formulas
+web and the literature on the Nicolai model on 24 December 2026 found no earlier answer to these questions and no earlier formulas
 for the homology of cycles, but they may exist. The Betti numbers of cycles with up to 8 vertices were known
 ([OEIS A360572](https://oeis.org/A360572)); they agree with the formulas. For paths, the same recursion as for Sₙ was known
 ([arXiv:2611.17014](https://arxiv.org/abs/2611.17014), Lemma 5.3).
@@ -69,6 +79,14 @@ the homology as a quotient space (`HomologyAt` and `TotalHomology`, at the begin
 [lean/Granular/Fermions.lean](lean/Granular/Fermions.lean) contains the definitions for the Nicolai model and does not depend on the
 rest either: the fermion operators, the canonical anticommutation relations, the supercharge and the Hamiltonian.
 
+In the classification of all graphs, Lean describes the granular connected graphs with a cycle by the inductive predicate `Good` in
+[Classify.lean](lean/Granular/Classify.lean): the graphs that lead to one of the 39 graphs in `baseGraphs` if legs of length at least
+two and arcs with at least four inner vertices are shortened step by step. The explicit list in Theorem 16 is this statement in
+words. That step is not formalized; a program compared the two descriptions for all graphs with at most 12 vertices. The proof uses
+certificates that were found by Python programs (`Basis1.lean` to `Basis8.lean`, `Forbidden1.lean` to `Forbidden3.lean` and
+`SearchData.lean`). The Lean kernel checks all of them; `native_decide` is not used. These files take most of the time of
+the build, which is roughly half an hour on four cores.
+
 To check everything, run in `lean/`:
 
 ```
@@ -82,6 +100,7 @@ was also checked with `leanchecker`, which replays the proofs in the Lean kernel
 ## Numerical checks
 
 The scripts in `checks/` (Python, with numpy and networkx) are independent tests, not proofs. Recorded output is in `results/`.
+[checks/README.md](checks/README.md) describes the ones for the classification of all graphs and the generators of the Lean data.
 
 - `check_exact.py` – exact ranks over the rational numbers, directly from the Chevalley–Eilenberg formula: all trees with up to 7
   vertices, cycles with up to 6 vertices, and Lemma 11 on random graphs.
@@ -92,6 +111,9 @@ The scripts in `checks/` (Python, with numpy and networkx) are independent tests
 - `check_nicolai.py` – Corollary 15: the Hamiltonian of the periodic Nicolai model with up to 12 sites is diagonalized for every
   number of fermions, and the zero eigenvalues are counted.
 - `check_char_p.py` – Remark 4 for p = 2 and p = 3.
+- `classification/` – Theorem 16: a direct search among all connected graphs with at most 11 vertices, which finds exactly the graphs
+  in the theorem (2, 6, 13, 25, 40, 62, 94, 137, 199 for 3, …, 11 vertices, trees included); a second proof that the list is complete;
+  the integral homology of the listed graphs; characteristics 2 and 3.
 
 The mathematics and the code were developed with AI assistance. The formula for the total homology of cycles and the relation to the
 Nicolai model were first suggested by GPT Astra, which also asked for the refinement by degree.

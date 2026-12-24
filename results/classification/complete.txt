@@ -1,0 +1,4 @@
+case 1: candidates 267 (largest has 15 vertices), in the class 31, not hereditary 216, critical 20
+case 2: candidates 201 (largest has 15 vertices), in the class 5, not hereditary 166, critical 30
+case 3: candidates 20 (largest has 8 vertices), in the class 1, not hereditary 14, critical 5
+critical graphs in total 55 by number of vertices {5: 8, 6: 25, 7: 10, 8: 7, 9: 5} [2s]

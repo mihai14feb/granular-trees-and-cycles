@@ -1,0 +1,4 @@
+base graphs in Lean 39 same as graphs.py: True same as the figure: True
+forbidden graphs in Lean 86 numbers of vertices [5, 6, 7, 8, 9, 10]
+graphs in the search 231 reduced 39 these are the base graphs: True
+graphs with certificates 77 without the empty graph 76

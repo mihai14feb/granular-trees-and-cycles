@@ -1,0 +1,9 @@
+n = 3: hereditary candidates 2, granular 2, minimal non-granular 0, as in the theorem
+n = 4: hereditary candidates 6, granular 6, minimal non-granular 0, as in the theorem
+n = 5: hereditary candidates 21, granular 13, minimal non-granular 8, as in the theorem
+n = 6: hereditary candidates 51, granular 25, minimal non-granular 26, as in the theorem
+n = 7: hereditary candidates 51, granular 40, minimal non-granular 11, as in the theorem
+n = 8: hereditary candidates 76, granular 62, minimal non-granular 14, as in the theorem
+n = 9: hereditary candidates 110, granular 94, minimal non-granular 16, as in the theorem
+n = 10: hereditary candidates 153, granular 137, minimal non-granular 16, as in the theorem
+n = 11: hereditary candidates 217, granular 199, minimal non-granular 18, as in the theorem

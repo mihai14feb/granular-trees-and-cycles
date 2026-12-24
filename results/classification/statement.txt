@@ -1,0 +1,10 @@
+3 2 same as the list
+4 6 same as the list
+5 13 same as the list
+6 25 same as the list
+7 40 same as the list
+8 62 same as the list
+9 94 same as the list
+10 137 same as the list
+11 199 same as the list
+12 286 same as the list

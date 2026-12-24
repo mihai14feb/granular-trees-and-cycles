@@ -1,5 +1,7 @@
 import Granular.Bridge
 import Granular.Classification
+import Granular.Classify
+import Granular.Components
 import Granular.CycleGraph
 
 /-!
@@ -39,5 +41,36 @@ theorem isGranular_tree_iff [CharZero K] (hG : G.IsTree) : IsGranular K G ↔
     (∀ u v, 3 ≤ G.degree u → 3 ≤ G.degree v → u = v) ∨
     ∃ u v, u ≠ v ∧ G.dist u v = 2 ∧ ∀ w, 3 ≤ G.degree w ↔ w = u ∨ w = v :=
   isGranular_iff.trans (Cx.tree_gran_iff hG)
+
+omit [G.LocallyFinite] in
+/-- **Granular connected graphs with a cycle.** Over a field of characteristic zero, a connected graph with a cycle is granular
+if and only if it can be reduced to one of the 39 graphs in `baseGraphs` by shortening legs of length at least two and arcs with
+at least four inner vertices. -/
+theorem isGranular_connected_iff [CharZero K] (hG : G.Connected) (hc : ¬ G.IsAcyclic) : IsGranular K G ↔ Good G :=
+  isGranular_iff.trans (gran_iff_good hG.preconnected hc)
+
+omit [G.LocallyFinite] in
+/-- A graph is granular if and only if all its connected components are, over every field. -/
+theorem isGranular_iff_components [∀ c : G.ConnectedComponent, Fintype c] [∀ c : G.ConnectedComponent, Fintype c.toSimpleGraph.edgeSet] :
+    IsGranular K G ↔ ∀ c : G.ConnectedComponent, IsGranular K c.toSimpleGraph :=
+  isGranular_iff.trans (gr_iff_components.trans (forall_congr' fun _ => isGranular_iff.symm))
+
+omit [G.LocallyFinite] in
+open Classical in
+/-- **Which graphs are granular?** Over a field of characteristic zero, a graph is granular if and only if each connected component
+is either a tree in which any two vertices of degree at least three are at distance two, or a graph with a cycle that can be reduced
+to one of the 39 graphs in `baseGraphs`. -/
+theorem isGranular_iff_classification [CharZero K] : IsGranular K G ↔ ∀ c : G.ConnectedComponent,
+    (c.toSimpleGraph.IsAcyclic ∧ ∀ u v : c, u ≠ v → 3 ≤ c.toSimpleGraph.degree u → 3 ≤ c.toSimpleGraph.degree v →
+      c.toSimpleGraph.dist u v = 2) ∨ ¬ c.toSimpleGraph.IsAcyclic ∧ Good c.toSimpleGraph := by
+  rw [isGranular_iff_components]
+  refine forall_congr' fun c => ?_
+  have hc := c.connected_toSimpleGraph
+  by_cases h : c.toSimpleGraph.IsAcyclic
+  · rw [isGranular_forest_iff K _ h]
+    simp only [h, true_and, not_true_eq_false, false_and, or_false]
+    exact ⟨fun H u v huv hu hv => H u v huv hu hv (hc.preconnected u v), fun H u v huv hu hv _ => H u v huv hu hv⟩
+  · rw [isGranular_connected_iff K _ hc h]
+    simp [h]
 
 end Granular

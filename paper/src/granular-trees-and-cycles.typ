@@ -16,7 +16,7 @@
 #align(center)[
   #text(size: 15.5pt, weight: "bold")[Granular trees and cycles: Lie algebra homology \ and exact ground-state degeneracy \ of the periodic Nicolai model]
   #v(0.3em)
-  On Problem 6.1 and Conjecture 6.3 of Hanlon, Moon and Park, arXiv:2612.37901
+  On Problems 6.1 and 6.2 and Conjecture 6.3 of Hanlon, Moon and Park, arXiv:2612.37901
   #v(0.3em)
   #text(size: 11.5pt)[Constantin Mihai-Valentin]
   #v(0.2em)
@@ -25,7 +25,7 @@
 #v(0.6em)
 #block(inset: (x: 1.1cm))[
   #set text(size: 9.8pt)
-  *Abstract.* The two-step nilpotent Lie algebra of a graph has a basis consisting of the vertices and the edges, and the bracket of two adjacent vertices is the edge between them. Its homology splits into pieces indexed by weights. A graph is called granular if every piece lives in a single degree. Hanlon, Moon and Park conjectured that cycles are granular and asked which trees and forests are granular. We prove the conjecture over every field. Over a field of characteristic zero we show that a forest is granular if and only if any two vertices of degree at least three in the same component are at distance two. We also determine the total dimension of the homology for cycles; it is $2^n L_n + (2^n - 4 (-1)^n) \/ 3$, where $L_n$ is the $n$-th Lucas number, and we give a closed formula for the dimension in every degree. As an application to supersymmetric lattice models, this determines the ground-state degeneracy of the periodic Nicolai model on $2 n$ sites, $n >= 3$, exactly and in every sector of fixed fermion number. These results are verified in Lean 4.
+  *Abstract.* The two-step nilpotent Lie algebra of a graph has a basis consisting of the vertices and the edges, and the bracket of two adjacent vertices is the edge between them. Its homology splits into pieces indexed by weights. A graph is called granular if every piece lives in a single degree. Hanlon, Moon and Park conjectured that cycles are granular and asked which forests, and more generally which graphs, are granular. We prove the conjecture over every field, and we answer the question over fields of characteristic zero. A forest is granular if and only if any two vertices of degree at least three in the same component are at distance two. A connected graph with a cycle is granular if and only if it arises from one of 39 small graphs by lengthening certain edges to paths. We also determine the total dimension of the homology for cycles; it is $2^n L_n + (2^n - 4 (-1)^n) \/ 3$, where $L_n$ is the $n$-th Lucas number, and we give a closed formula for the dimension in every degree. As an application to supersymmetric lattice models, this determines the ground-state degeneracy of the periodic Nicolai model on $2 n$ sites, $n >= 3$, exactly and in every sector of fixed fermion number. These results are verified in Lean 4.
 
   *Keywords.* Lie algebra homology, supersymmetric lattice models, Nicolai model, ground-state degeneracy, transfer matrices, formal verification in Lean 4.
 ]
@@ -36,7 +36,7 @@ Let $G$ be a finite simple graph with vertex set $V$ and edge set $E$, and let $
 $ d = sum_(e = u v) y_e con_u con_v, $
 where $con_v$ is the contraction with the coordinate of $x_v$. In words, $d$ removes the two ends of an edge and adds the edge. Another orientation of $e$ only replaces $y_e$ by $-y_e$.
 
-A monomial is given by a set $S$ of vertices and a set $F$ of edges. Its _degree_ is $|S| + |F|$, and its _weight_ is the function $mu : V -> ZZ$ with $mu_v = [v in S] + deg_F (v)$. The differential preserves the weight, so $Ext(G)$ is the direct sum of complexes $Ext^mu (G)$. Following @hmp, $G$ is _granular_ if for every $mu$ the homology of $Ext^mu (G)$ is nonzero in at most one degree. Conjecture 6.3 of @hmp says that cycles are granular, and Problem 6.1 asks which trees, and by extension which forests, are granular.
+A monomial is given by a set $S$ of vertices and a set $F$ of edges. Its _degree_ is $|S| + |F|$, and its _weight_ is the function $mu : V -> ZZ$ with $mu_v = [v in S] + deg_F (v)$. The differential preserves the weight, so $Ext(G)$ is the direct sum of complexes $Ext^mu (G)$. Following @hmp, $G$ is _granular_ if for every $mu$ the homology of $Ext^mu (G)$ is nonzero in at most one degree. Conjecture 6.3 of @hmp says that cycles are granular, Problem 6.1 asks which trees, and by extension which forests, are granular, and Problem 6.2 asks the same for all graphs.
 
 The following was known. Trees with at most one vertex of degree at least three, called spider graphs in @hmp, are granular (Theorem 3.2 there). A recursion for the Betti numbers of paths was proved by La, Schoutens and Shadrin @la, in the language of the Nicolai model (see Section 8); explicit formulas are in @aldi. The Betti numbers of stars, in characteristic zero, are in @aldi24. The authors of @hmp confirmed the conjecture for cycles with up to 8 vertices. They also observed that the third tree in the figure below is not granular, and found by computer a granular tree with two vertices of degree at least three.
 
@@ -55,7 +55,7 @@ The necessity of the condition in Theorem 2 holds over every field. The other di
 
 #stmt("Remark 4")[If $K$ has characteristic $p > 0$, the star with $2p - 1$ leaves is not granular. Take weight $1$ at the leaves and $p$ at the centre $u$. Let $A_j$ be the span of the monomials in which $j$ of the $2p-1$ leaves are covered by their edge and the others by their own variable. The complex is $x_u A_(p-1) -> A_p$. Both spaces have dimension $binom(2p-1, p)$, and the sum of all monomials of $A_(p-1)$, with suitable signs, is mapped to $p$ times a sum, that is, to zero. So there is homology in two degrees. For $p = 2$ this is the star with three leaves.]
 
-The total dimension of the homology for cycles is given in Theorem 13, and the dimension in each degree in Theorem 14.
+The total dimension of the homology for cycles is given in Theorem 13, and the dimension in each degree in Theorem 14. The answer for all graphs is Theorem 16 in Section 9; it extends Theorem 2 to graphs with cycles.
 
 = Two tools
 
@@ -235,9 +235,56 @@ $ Q = sum_(i=1)^n c_(2i-1) c_(2i)^dagger c_(2i+1), quad quad H = Q Q^dagger + Q^
 
 The numbers $36, 116, 364, 1172$ of states for $6, 8, 10, 12$ sites are listed in @katsura. The open chain with $2n - 1$ sites belongs in the same way to the path with $n$ vertices; it was solved in @la.
 
+= Which graphs are granular?
+
+In this section a _leg_ is a path of any length at least one that is attached to a graph at one of its ends, and the _inner_ vertices of a path are the vertices that are not its ends.
+
+#stmt("Theorem 16")[Let $K$ have characteristic zero. A graph is granular if and only if each of its components is one of the following.
+#set enum(numbering: "1.", indent: 0.6em, spacing: 0.62em)
++ A tree in which any two vertices of degree at least three are at distance two.
++ A cycle $C_m$, $m >= 3$, with at most three legs, all at the same vertex.
++ A cycle $C_m$, $m >= 4$, with one leg at each of two vertices at distance two.
++ $C_4$ with at most three legs at each of two opposite vertices.
++ $C_3$ or $C_4$ with at most one leg at each vertex.
++ $C_6$ with one leg at each of two opposite vertices, or at each of three alternate vertices.
++ $C_m$, $m >= 3$, with a triangle on one edge, that is, with one more vertex that is joined to both ends of the edge.
++ The graph in 7 with $m = 3$ and a leg at a vertex of degree three, or a leg at a vertex of degree two, or both.
++ The graph in 7 with $m = 4$ and with one leg at each vertex of one of these sets: an end of the edge $e$ that carries the triangle; an end of the opposite edge $f$ of $C_4$; both ends of $f$; two opposite vertices of $C_4$.
++ The graph in 7 with $m = 5$ and a leg at the vertex of $C_5$ opposite to the edge that carries the triangle.
++ $K_4$ with at most one leg; the fan, that is, a path with four vertices and one more vertex joined to all of them, with at most one leg, at this vertex; the graph that consists of a triangle and a triangle on each of its edges.
+]
+
+#figure(image("graphs.svg", width: 100%), caption: [The 39 reduced graphs, with the numbers of Theorem 16. The granular connected graphs with a cycle, in characteristic zero, are exactly the graphs that arise if every blue edge is replaced by a path of any length at least one.], supplement: [Figure]) <fig>
+
+So there are a few infinite families and a few exceptional graphs, as @hmp expected. The items 2 to 11 are a description in words of the graphs in @fig. To see this, note that a blue edge lies on a leg, or on a path with three inner vertices of degree two, or on $C_4$. The rest of this section proves that the graphs in the figure are the right ones.
+
+*Reduction.* Let $G$ be a connected graph with a cycle. An _arc_ of $G$ is a path $p_0 - p_1 - dots.c - p_(a+1)$ whose inner vertices $p_1, ..., p_a$ are different and have degree two; $p_0 = p_(a+1)$ is allowed. We call $G$ _reduced_ if no leaf is adjacent to a vertex of degree two and no arc has four inner vertices. Two operations lead to a reduced graph: if a leaf $x$ is adjacent to a vertex of degree two, remove $x$; if an arc has four inner vertices, remove one of them and join its neighbours.
+
+#stmt("Proposition 17")[Over every field, neither operation changes whether the graph is granular.]
+#proof[_Legs._ Let $z$ be a leaf of a granular graph $G$, and let $G + x$ arise by joining a new vertex $x$ to $z$. We show that $G + x$ is granular; the converse is clear from Lemma 5. Let $mu$ be a weight. If $mu_x$ is $0$ or $2$, Lemma 5 leads to $G$. If $mu_x = 1$ and $mu_z$ is $0$ or $3$, Lemma 5 at $z$ leads to $G - z$ and an isolated vertex. If $mu_x = 1$ and $mu_z$ is $1$ or $2$, Lemma 8 leads to $G - z$. All these graphs are granular.
+
+_Arcs._ Let $u$ and $w$ be vertices of a graph $H$, where $u = w$ is allowed, and let $G_a$ be $H$ with a path with $a$ new inner vertices between $u$ and $w$. We show for $a >= 3$ that $G_a$ is granular if and only if
+
+#h(1em) (i) #h(0.3em) $H'$ is granular, where $H'$ is $H$ with a new leaf at $u$ and another new leaf at $w$, and \
+#h(1em) (ii) #h(0.3em) for $N = 3, 4, 5$ and all weights on $H$, the piece of $G_N$ with weight 1 at all $N$ new vertices is concentrated.
+
+These conditions do not depend on $a$, which proves the claim. If $G_a$ is granular, then so is $G_a$ without its second new vertex, and this graph contains $H'$ as an induced subgraph. So (i) is necessary. Assume (i). If some new vertex has weight $0$ or $3$, Lemma 5 leads to $H$ with legs at $u$ and $w$, and possibly to other graphs of this kind with fewer vertices. They are granular by (i) and the first part. It remains to consider the weights that are $1$ or $2$ at all new vertices. Let $N$ be the sum of these $a$ weights. By Lemma 6 we can pass to $G_N$ with weight 1 at all new vertices. If $N >= 6$, we apply Lemma 7 to the second, third and fourth new vertex. Their neighbours, the first and the fifth new vertex, are different and not adjacent. This leads to $G_(N-3)$, and we continue until $N$ is $3$, $4$ or $5$. The possible sums $N$ are the numbers from $a$ to $2a$. These are at least four consecutive numbers, so $3$, $4$ and $5$ all occur at the end, and (ii) is necessary and, together with (i), sufficient.]
+
+*Disjoint unions.* The complex $Ext(G)$ of a disjoint union is the tensor product of the complexes of the components, also for each weight. So over every field a graph is granular if and only if all its components are.
+
+*The graphs in the figure are granular.* This is a finite computation. By Lemma 5 we need the basic weights of the 39 graphs and of their induced subgraphs without isolated vertices. These are 76 graphs with 4218 basic weights. For each of them there is a certificate, which consists of a degree $kappa$ and a list of pairs $(m_i, c_i)$, where $m_i$ is a monomial and $c_i$ is a linear combination of monomials with integer coefficients. In $d c_i$ the coefficient at $m_i$ is not zero, and the coefficients at $m_1, ..., m_(i-1)$ are zero. Moreover, each monomial of a degree other than $kappa$ is one of the $m_i$ or one of the leading terms of the $c_i$. This is Gaussian elimination written down as a list, and it shows that the homology is zero in all degrees except $kappa$.
+
+*There are no others.* Let $G$ be a reduced connected graph with a cycle that is granular. By Lemma 5 no graph that is not granular is an induced subgraph of $G$. We use 86 such graphs with 5 to 10 vertices, which we call _forbidden_. For each of them there is a weight for which the homology is not zero in two degrees; in each of the two degrees this is shown by a cycle $z$ and a linear functional that vanishes on the image of $d$ and not on $z$.
+
+A shortest cycle of $G$ is an induced subgraph. If it has at most 12 vertices, $G$ contains one of the graphs $C_3, ..., C_12$. Otherwise $G$ contains an induced path with 12 vertices. We suppose that $G$ is not one of the 39 graphs, and we exclude one graph after the other as an induced subgraph of $G$, in a list $H_1, ..., H_231$ that contains $C_3, ..., C_12$ and this path. Let $H$ be a graph in the list. If $H$ is not reduced, it has a leaf next to a vertex of degree two, or an arc with four inner vertices. As $G$ is reduced, one of these two or four vertices has a neighbour $x$ in $G$ outside of $H$. If $H$ is reduced, it is one of the 39 graphs. Then $G != H$, and since $G$ is connected, there is a vertex $x$ outside of $H$ with a neighbour in $H$. In both cases we go through all possible sets of neighbours of $x$ in $H$. For each of them, the graph induced on $H$ and $x$ contains a forbidden graph or a graph that is earlier in the list. The list is arranged as 231 decision trees, one for each $H$. So none of the graphs in the list is an induced subgraph of $G$, a contradiction. #h(1fr) $square$
+
+*Independent checks.* All these computations are verified in Lean (Section 10). They were also done by other programs, before the formalization. The integral homology of all pieces with basic weights was computed for the 37 graphs in the figure other than $C_3$ and $C_4$ with Smith normal forms, and the dimensions for all weights were computed modulo two primes. The completeness of the list was also checked with another finite case distinction, by induction on the number of vertices. A direct search, which does not use Proposition 17, found that there are $2, 6, 13, 25, 40, 62, 94, 137, 199$ connected granular graphs with $3, ..., 11$ vertices, counting trees. These are exactly the graphs in Theorem 16.
+
+#stmt("Remark 18 (other characteristics)")[Proposition 17 and the last part of the proof hold over every field, since the dimension of the homology in positive characteristic is at least the one in characteristic zero. So over every field a connected granular graph with a cycle arises from one of the 39 graphs. Conversely, by the integral homology that we computed, all of them remain granular in characteristic $p >= 5$. In characteristic 3 the cycles and 17 of the 37 other graphs remain, and in characteristic 2 the cycles and 11 of them. This remark is not verified in Lean.]
+
 = Formal verification
 
-Theorems 1, 2, 13 and 14, Corollaries 3 and 15 and the fact that the stars in Remark 4 are not granular are verified in Lean 4 with Mathlib, both v4.35.0. The Lie algebra `GraphLie K G`, its exterior algebra and the differential are defined in the file `GraphLie.lean`, which does not depend on the rest of the project. It contains proofs that `GraphLie K G` is a Lie algebra, that the bracket is the one described in Section 1, and that the differential satisfies the usual formula
+Theorems 1, 2, 13, 14 and 16, Proposition 17, Corollaries 3 and 15 and the fact that the stars in Remark 4 are not granular are verified in Lean 4 with Mathlib, both v4.35.0. The Lie algebra `GraphLie K G`, its exterior algebra and the differential are defined in the file `GraphLie.lean`, which does not depend on the rest of the project. It contains proofs that `GraphLie K G` is a Lie algebra, that the bracket is the one described in Section 1, and that the differential satisfies the usual formula
 $ d (m_1 and dots.c and m_r) = sum_(i < j) (-1)^(i+j-1) [m_i, m_j] and m_1 and dots.c hat(m)_i dots.c hat(m)_j dots.c and m_r. $
 The property `IsGranular K G` is stated in these terms, and `TotalHomology d` is the kernel of $d$ modulo its image. The space `DegreeHomology K G k` is the kernel of $d$ on the $k$-th exterior power modulo the image of the next one, and `poincare n` is the right side of Theorem 14. The main statements are:
 
@@ -253,6 +300,11 @@ theorem isGranular_forest_iff [CharZero K] (hG : G.IsAcyclic) : IsGranular K G �
 theorem isGranular_tree_iff [CharZero K] (hG : G.IsTree) : IsGranular K G ↔
     (∀ u v, 3 ≤ G.degree u → 3 ≤ G.degree v → u = v) ∨
     ∃ u v, u ≠ v ∧ G.dist u v = 2 ∧ ∀ w, 3 ≤ G.degree w ↔ w = u ∨ w = v
+
+theorem isGranular_iff_classification [CharZero K] : IsGranular K G ↔ ∀ c : G.ConnectedComponent,
+    (c.toSimpleGraph.IsAcyclic ∧ ∀ u v : c, u ≠ v → 3 ≤ c.toSimpleGraph.degree u →
+      3 ≤ c.toSimpleGraph.degree v → c.toSimpleGraph.dist u v = 2) ∨
+    ¬ c.toSimpleGraph.IsAcyclic ∧ Good c.toSimpleGraph
 
 theorem cycleGraph_total (n : ℕ) :
     3 * (finrank K (TotalHomology (GraphLie.d (K := K) (G := cycleGraph (n + 3)))) : ℤ)
@@ -270,6 +322,21 @@ theorem not_isGranular_star [Fintype V] {p : ℕ} [CharP K p] (r : V)
 ]
 
 The formal proof follows the steps above. Instead of the representation theory of $frak(s l)_2$ it splits off the strings of Section 5 one leaf at a time. In Theorem 13 the sum of the numbers $|chi (mu)|$ is computed by a recursion for sums over traces instead of generating functions. Theorem 14 is proved as in Section 8, but the dimension of the homology for a weight with an entry $0$ or $3$ is taken from the Euler characteristic. For Remark 4 it uses that the Euler characteristic of the piece is zero, so that a granular star would have no homology in this weight.
+
+In the statement of Theorem 16, `Good` is the class of graphs that are reduced to one of the 39 graphs by the two operations of Section 9 (we omit some implicit arguments):
+
+#block(fill: luma(246), inset: 9pt, radius: 3pt, width: 100%, breakable: false)[
+  #set text(size: 8.6pt)
+  #set par(justify: false)
+```lean
+inductive Good : ∀ {V : Type v}, SimpleGraph V → Prop
+  | base (q : ℕ × ℕ) (hq : q ∈ baseGraphs) (f : gph q.1 q.2 ≃g G) : Good G
+  | leg (h : LegEnd G x z w) (hG : Good (del G x)) : Good G
+  | arc (h : Run G p₀ p₁ p₂ p₃ p₄ p₅) (hG : Good (contract G p₄ p₃ p₅)) : Good G
+```
+]
+
+Here `LegEnd G x z w` says that $x$ is a leaf next to the vertex $z$ of degree two, and `Run` describes an arc with four inner vertices. The list `baseGraphs` contains the 39 graphs, coded by their adjacency matrices. That the graphs in @fig are the ones in this list, and that the wording of the items 2 to 11 describes the same graphs, is not formalized; both were checked by a program, the latter for all graphs with at most 12 vertices. The certificates and the decision trees were found by Python programs. Lean does not trust these programs: it checks every certificate and every decision tree in its kernel, and `native_decide` is not used.
 
 For Corollary 15 the file `Fermions.lean`, which is also independent of the rest, defines the state space `Fock s` of fermions on $s$ sites with the orthonormal basis of the sets of occupied sites, the annihilation operators `c j` with the usual signs, their adjoints, and from these the operators $Q$ and $H$ (`supercharge m`, `hamiltonian m`) on $2 m$ sites. It contains proofs of the canonical anticommutation relations and of the fact that `sector k`, the space of the states with exactly $k$ fermions, is an eigenspace of the number operator.
 
@@ -291,6 +358,12 @@ For Corollary 15 the file `Fermions.lean`, which is also independent of the rest
   [Theorem 13], [`cycleGraph_total`, `GB.total`, `Poly.cycle_poly`, `cnt_eq`],
   [Theorem 14], [`cycleGraph_poincare`, `finrank_weight`, `sum_weights`],
   [Corollary 15], [`nicolai_sector`, `nicolai_total`],
+  [Theorem 16], [`isGranular_iff_classification`, `isGranular_connected_iff`],
+  [Proposition 17, every field], [`LegEnd.gr_iff`, `Run.gr_iff`],
+  [Disjoint unions, every field], [`isGranular_iff_components`],
+  [The 39 graphs are granular], [`base_gran`],
+  [The 86 graphs are not granular], [`forbidden_not_gran`],
+  [The search among reduced graphs], [`exists_base`],
   table.hline(stroke: 0.7pt)))
 
 = Remarks
@@ -298,7 +371,7 @@ For Corollary 15 the file `Fermions.lean`, which is also independent of the rest
 + Lemma 8 is a version of Lemma 3.3 of @hmp, which attaches a leaf to a leaf.
 + The complexes of Section 4 with all weights 1 are chain complexes of matching complexes. The period three in Lemma 7 is the one known for independence complexes of paths and cycles @kozlov and for subdivisions of edges @csorba. The homology of the free two-step nilpotent Lie algebra, which belongs to the complete graph, was determined in @sigg.
 + In the language of Corollary 15, the weight $mu$ consists of $n$ conserved charges of the periodic Nicolai model, and Theorem 1 says that for fixed values of these charges all states of energy zero have the same number of fermions. For the interpretation of the complex of any two-step nilpotent Lie algebra as supersymmetric quantum mechanics see @aldiqma.
-+ On 24 December 2026 we searched arXiv, Zenodo, GitHub, the web and the literature on the Nicolai model for earlier answers to the two questions and for formulas as in Theorems 13 and 14, and found none. We may have missed some.
++ On 24 December 2026 we searched arXiv, Zenodo, GitHub, the web and the literature on the Nicolai model for earlier answers to the questions of @hmp and for formulas as in Theorems 13 and 14, and found none. We may have missed some.
 + The mathematics and the code were developed with AI assistance. The formula in Theorem 13 and the relation to the Nicolai model were first suggested by GPT Astra, which also asked for the refinement by degree.
 
 #set text(size: 9.6pt)

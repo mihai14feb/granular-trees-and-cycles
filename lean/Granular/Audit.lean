@@ -27,6 +27,18 @@ The build fails if one of the main theorems uses anything besides the three stan
 #guard_msgs in
 #print axioms Granular.isGranular_tree_iff
 
+/-- info: 'Granular.isGranular_connected_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Granular.isGranular_connected_iff
+
+/-- info: 'Granular.isGranular_iff_components' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Granular.isGranular_iff_components
+
+/-- info: 'Granular.isGranular_iff_classification' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Granular.isGranular_iff_classification
+
 /-- info: 'Granular.GraphLie.d_formula' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms Granular.GraphLie.d_formula

@@ -1,0 +1,2 @@
+program B, primes 5 and 2^31-1, all weights: 37 graphs of the list concentrated, 55 critical graphs not concentrated, mismatches 0
+graphs whose dimensions differ between the two primes: []

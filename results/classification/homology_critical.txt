@@ -1,0 +1,56 @@
+ok  critical 0: 5 vertices, 6 edges, 70 basic weights, edges [(0, 1), (0, 3), (0, 4), (1, 2), (2, 3), (2, 4)], weight (2, 1, 2, 1, 1), homology by number of edges {2: 1, 3: 1}
+ok  critical 1: 5 vertices, 6 edges, 64 basic weights, edges [(0, 1), (0, 2), (0, 3), (0, 4), (1, 2), (3, 4)], weight (3, 1, 1, 1, 1), homology by number of edges {2: 1, 3: 1}
+ok  critical 2: 5 vertices, 7 edges, 126 basic weights, edges [(0, 1), (0, 2), (0, 3), (0, 4), (1, 2), (1, 3), (1, 4)], weight (1, 1, 1, 1, 1), homology by number of edges {1: 1, 2: 1}
+ok  critical 3: 5 vertices, 7 edges, 160 basic weights, edges [(0, 1), (0, 2), (0, 3), (1, 2), (1, 3), (2, 4), (3, 4)], weight (1, 1, 2, 2, 1), homology by number of edges {2: 1, 3: 1}
+ok  critical 4: 5 vertices, 8 edges, 286 basic weights, edges [(0, 1), (0, 2), (0, 3), (0, 4), (1, 2), (1, 3), (1, 4), (2, 3)], weight (3, 3, 1, 1, 1), homology by number of edges {3: 1, 4: 1}
+ok  critical 5: 5 vertices, 8 edges, 320 basic weights, edges [(0, 1), (0, 3), (0, 4), (1, 2), (1, 4), (2, 3), (2, 4), (3, 4)], weight (1, 2, 1, 2, 1), homology by number of edges {2: 1, 3: 1}
+ok  critical 6: 5 vertices, 9 edges, 568 basic weights, edges [(0, 1), (0, 2), (0, 3), (0, 4), (1, 2), (1, 3), (1, 4), (2, 4), (3, 4)], weight (1, 1, 2, 2, 1), homology by number of edges {2: 1, 3: 1}
+ok  critical 7: 5 vertices, 10 edges, 1004 basic weights, edges [(0, 1), (0, 2), (0, 3), (0, 4), (1, 2), (1, 3), (1, 4), (2, 3), (2, 4), (3, 4)], weight (1, 1, 1, 3, 3), homology by number of edges {3: 1, 4: 1}
+ok  critical 8: 6 vertices, 6 edges, 36 basic weights, edges [(0, 1), (0, 2), (0, 3), (1, 2), (3, 4), (3, 5)], weight (1, 2, 2, 1, 1, 1), homology by number of edges {2: 1, 3: 1}
+ok  critical 9: 6 vertices, 6 edges, 24 basic weights, edges [(0, 1), (0, 2), (0, 3), (0, 4), (1, 2), (1, 5)], weight (1, 1, 1, 1, 1, 1), homology by number of edges {1: 1, 2: 1}
+ok  critical 10: 6 vertices, 7 edges, 108 basic weights, edges [(0, 1), (0, 3), (0, 4), (1, 2), (1, 4), (2, 3), (4, 5)], weight (2, 2, 1, 2, 2, 1), homology by number of edges {3: 1, 4: 1}
+ok  critical 11: 6 vertices, 7 edges, 60 basic weights, edges [(0, 1), (0, 2), (0, 3), (0, 4), (0, 5), (1, 2), (1, 3)], weight (1, 1, 1, 1, 1, 1), homology by number of edges {1: 1, 2: 1}
+ok  critical 12: 6 vertices, 7 edges, 64 basic weights, edges [(0, 1), (0, 2), (0, 3), (0, 4), (1, 2), (1, 3), (1, 5)], weight (1, 1, 1, 1, 1, 1), homology by number of edges {1: 1, 2: 2}
+ok  critical 13: 6 vertices, 7 edges, 72 basic weights, edges [(0, 1), (0, 2), (0, 3), (1, 2), (1, 3), (2, 4), (2, 5)], weight (1, 2, 1, 2, 1, 1), homology by number of edges {2: 2, 3: 1}
+ok  critical 14: 6 vertices, 7 edges, 81 basic weights, edges [(0, 1), (0, 2), (0, 3), (1, 2), (1, 3), (2, 4), (3, 5)], weight (2, 2, 2, 2, 1, 1), homology by number of edges {3: 1, 4: 1}
+ok  critical 15: 6 vertices, 7 edges, 144 basic weights, edges [(0, 1), (0, 4), (0, 5), (1, 2), (2, 3), (2, 5), (3, 4)], weight (2, 1, 2, 2, 2, 1), homology by number of edges {3: 1, 4: 1}
+ok  critical 16: 6 vertices, 7 edges, 128 basic weights, edges [(0, 1), (0, 2), (0, 3), (0, 5), (1, 2), (3, 4), (4, 5)], weight (2, 2, 2, 1, 1, 2), homology by number of edges {3: 1, 4: 1}
+ok  critical 17: 6 vertices, 7 edges, 144 basic weights, edges [(0, 1), (0, 2), (0, 3), (1, 2), (3, 4), (3, 5), (4, 5)], weight (1, 2, 2, 1, 2, 2), homology by number of edges {3: 1, 4: 1}
+ok  critical 18: 6 vertices, 7 edges, 142 basic weights, edges [(0, 1), (0, 3), (0, 4), (1, 2), (1, 5), (2, 3), (4, 5)], weight (2, 2, 1, 2, 1, 2), homology by number of edges {3: 1, 4: 1}
+ok  critical 19: 6 vertices, 8 edges, 135 basic weights, edges [(0, 1), (0, 2), (0, 3), (0, 4), (0, 5), (1, 2), (1, 3), (2, 3)], weight (1, 1, 1, 3, 1, 1), homology by number of edges {2: 1, 3: 1}
+ok  critical 20: 6 vertices, 8 edges, 144 basic weights, edges [(0, 1), (0, 2), (0, 3), (0, 4), (1, 2), (1, 3), (1, 5), (2, 3)], weight (2, 2, 2, 2, 1, 1), homology by number of edges {3: 1, 4: 1}
+ok  critical 21: 6 vertices, 8 edges, 216 basic weights, edges [(0, 1), (0, 4), (0, 5), (1, 2), (1, 4), (2, 3), (2, 4), (3, 4)], weight (2, 2, 1, 2, 2, 1), homology by number of edges {3: 1, 4: 1}
+ok  critical 22: 6 vertices, 8 edges, 192 basic weights, edges [(0, 1), (0, 4), (1, 2), (1, 4), (1, 5), (2, 3), (2, 4), (3, 4)], weight (1, 1, 2, 2, 1, 1), homology by number of edges {2: 1, 3: 1}
+ok  critical 23: 6 vertices, 8 edges, 256 basic weights, edges [(0, 1), (0, 3), (0, 4), (0, 5), (1, 2), (1, 4), (1, 5), (2, 3)], weight (1, 1, 2, 2, 1, 1), homology by number of edges {2: 1, 3: 1}
+ok  critical 24: 6 vertices, 8 edges, 286 basic weights, edges [(0, 1), (0, 3), (0, 4), (0, 5), (1, 2), (1, 4), (2, 3), (4, 5)], weight (2, 2, 1, 2, 1, 2), homology by number of edges {3: 1, 4: 1}
+ok  critical 25: 6 vertices, 8 edges, 324 basic weights, edges [(0, 1), (0, 3), (0, 4), (1, 2), (1, 4), (2, 3), (2, 5), (3, 5)], weight (1, 2, 1, 2, 2, 2), homology by number of edges {3: 1, 4: 1}
+ok  critical 26: 6 vertices, 8 edges, 322 basic weights, edges [(0, 1), (0, 3), (0, 4), (1, 2), (1, 4), (2, 3), (2, 5), (4, 5)], weight (1, 2, 2, 2, 1, 2), homology by number of edges {3: 1, 4: 1}
+ok  critical 27: 6 vertices, 8 edges, 324 basic weights, edges [(0, 1), (0, 2), (0, 3), (1, 2), (1, 3), (2, 4), (3, 5), (4, 5)], weight (1, 1, 2, 2, 2, 2), homology by number of edges {3: 1, 4: 1}
+ok  critical 28: 6 vertices, 9 edges, 572 basic weights, edges [(0, 1), (0, 2), (0, 3), (0, 4), (1, 2), (1, 3), (1, 5), (2, 3), (4, 5)], weight (2, 2, 2, 3, 1, 2), homology by number of edges {4: 1, 5: 1}
+ok  critical 29: 6 vertices, 9 edges, 574 basic weights, edges [(0, 1), (0, 4), (0, 5), (1, 2), (1, 4), (1, 5), (2, 3), (2, 4), (3, 4)], weight (1, 2, 1, 2, 2, 2), homology by number of edges {3: 1, 4: 2}
+ok  critical 30: 6 vertices, 9 edges, 644 basic weights, edges [(0, 1), (0, 4), (0, 5), (1, 2), (1, 4), (2, 3), (2, 4), (3, 4), (3, 5)], weight (1, 1, 3, 2, 3, 2), homology by number of edges {4: 1, 5: 1}
+ok  critical 31: 6 vertices, 9 edges, 723 basic weights, edges [(0, 1), (0, 3), (0, 4), (1, 2), (1, 4), (2, 3), (2, 5), (3, 5), (4, 5)], weight (1, 1, 3, 3, 2, 2), homology by number of edges {4: 1, 5: 1}
+ok  critical 32: 6 vertices, 10 edges, 1205 basic weights, edges [(0, 1), (0, 4), (0, 5), (1, 2), (1, 5), (2, 3), (2, 5), (3, 4), (3, 5), (4, 5)], weight (1, 1, 1, 1, 1, 2), homology by number of edges {2: 1, 3: 1}
+ok  critical 33: 7 vertices, 7 edges, 72 basic weights, edges [(0, 1), (0, 2), (0, 3), (1, 2), (3, 4), (4, 5), (4, 6)], weight (2, 1, 1, 1, 1, 1, 1), homology by number of edges {2: 1, 3: 1}
+ok  critical 34: 7 vertices, 7 edges, 24 basic weights, edges [(0, 1), (0, 2), (0, 3), (0, 4), (0, 5), (0, 6), (1, 2)], weight (2, 1, 2, 1, 1, 1, 1), homology by number of edges {2: 1, 3: 2}
+ok  critical 35: 7 vertices, 8 edges, 216 basic weights, edges [(0, 1), (0, 4), (0, 5), (1, 2), (1, 5), (2, 3), (3, 4), (5, 6)], weight (2, 2, 1, 1, 1, 2, 1), homology by number of edges {3: 1, 4: 1}
+ok  critical 36: 7 vertices, 8 edges, 286 basic weights, edges [(0, 1), (0, 5), (0, 6), (1, 2), (2, 3), (2, 6), (3, 4), (4, 5)], weight (2, 1, 2, 1, 1, 2, 1), homology by number of edges {3: 1, 4: 1}
+ok  critical 37: 7 vertices, 8 edges, 288 basic weights, edges [(0, 1), (0, 5), (0, 6), (1, 2), (2, 3), (3, 4), (3, 6), (4, 5)], weight (2, 1, 1, 2, 1, 1, 2), homology by number of edges {3: 1, 4: 1}
+ok  critical 38: 7 vertices, 8 edges, 288 basic weights, edges [(0, 1), (0, 2), (0, 3), (1, 2), (3, 4), (4, 5), (4, 6), (5, 6)], weight (1, 2, 2, 1, 2, 1, 1), homology by number of edges {3: 1, 4: 1}
+ok  critical 39: 7 vertices, 8 edges, 288 basic weights, edges [(0, 1), (0, 3), (0, 4), (1, 2), (1, 6), (2, 3), (4, 5), (5, 6)], weight (2, 2, 1, 2, 1, 1, 1), homology by number of edges {3: 1, 4: 1}
+ok  critical 40: 7 vertices, 8 edges, 254 basic weights, edges [(0, 1), (0, 3), (0, 4), (0, 6), (1, 2), (2, 3), (4, 5), (5, 6)], weight (2, 1, 1, 2, 1, 1, 2), homology by number of edges {3: 1, 4: 1}
+ok  critical 41: 7 vertices, 9 edges, 576 basic weights, edges [(0, 1), (0, 4), (0, 5), (0, 6), (1, 2), (1, 5), (2, 3), (3, 4), (5, 6)], weight (2, 2, 1, 1, 1, 1, 2), homology by number of edges {3: 1, 4: 1}
+ok  critical 42: 7 vertices, 9 edges, 648 basic weights, edges [(0, 1), (0, 4), (0, 5), (1, 2), (1, 5), (2, 3), (3, 4), (3, 6), (5, 6)], weight (1, 1, 1, 2, 1, 2, 2), homology by number of edges {3: 1, 4: 1}
+ok  critical 43: 8 vertices, 8 edges, 144 basic weights, edges [(0, 1), (0, 2), (0, 3), (1, 2), (3, 4), (4, 5), (5, 6), (5, 7)], weight (1, 2, 2, 1, 2, 1, 1, 1), homology by number of edges {3: 1, 4: 1}
+ok  critical 44: 8 vertices, 8 edges, 144 basic weights, edges [(0, 1), (0, 3), (0, 4), (1, 2), (2, 3), (4, 5), (5, 6), (5, 7)], weight (2, 1, 1, 2, 2, 1, 1, 1), homology by number of edges {3: 1, 4: 1}
+ok  critical 45: 8 vertices, 8 edges, 96 basic weights, edges [(0, 3), (0, 4), (0, 5), (0, 6), (1, 2), (1, 6), (1, 7), (2, 3)], weight (1, 1, 1, 2, 1, 1, 1, 1), homology by number of edges {2: 1, 3: 1}
+ok  critical 46: 8 vertices, 8 edges, 48 basic weights, edges [(0, 1), (0, 3), (0, 4), (0, 5), (0, 6), (0, 7), (1, 2), (2, 3)], weight (2, 1, 1, 1, 1, 1, 1, 1), homology by number of edges {2: 1, 3: 2}
+ok  critical 47: 8 vertices, 9 edges, 576 basic weights, edges [(0, 1), (0, 6), (0, 7), (1, 2), (2, 3), (3, 4), (3, 7), (4, 5), (5, 6)], weight (2, 1, 1, 2, 1, 2, 2, 2), homology by number of edges {4: 1, 5: 1}
+ok  critical 48: 8 vertices, 9 edges, 576 basic weights, edges [(0, 1), (0, 2), (0, 3), (1, 2), (3, 4), (4, 5), (5, 6), (5, 7), (6, 7)], weight (2, 1, 1, 1, 1, 2, 1, 1), homology by number of edges {3: 1, 4: 1}
+ok  critical 49: 8 vertices, 9 edges, 574 basic weights, edges [(0, 3), (0, 4), (0, 5), (1, 5), (1, 6), (2, 3), (2, 6), (4, 7), (6, 7)], weight (2, 1, 1, 1, 1, 1, 2, 1), homology by number of edges {3: 1, 4: 1}
+ok  critical 50: 9 vertices, 9 edges, 288 basic weights, edges [(0, 1), (0, 2), (0, 3), (1, 2), (3, 4), (4, 5), (5, 6), (6, 7), (6, 8)], weight (1, 2, 2, 1, 1, 1, 1, 1, 1), homology by number of edges {3: 1, 4: 1}
+ok  critical 51: 9 vertices, 9 edges, 192 basic weights, edges [(0, 3), (0, 4), (0, 5), (0, 6), (1, 6), (1, 7), (1, 8), (2, 3), (2, 7)], weight (1, 1, 1, 1, 1, 1, 1, 1, 1), homology by number of edges {2: 1, 3: 1}
+ok  critical 52: 9 vertices, 10 edges, 1150 basic weights, edges [(0, 1), (0, 7), (0, 8), (1, 2), (2, 3), (3, 4), (4, 5), (4, 8), (5, 6), (6, 7)], weight (2, 1, 1, 2, 2, 1, 1, 2, 1), homology by number of edges {4: 1, 5: 1}
+ok  critical 53: 9 vertices, 10 edges, 1152 basic weights, edges [(0, 1), (0, 2), (0, 3), (1, 2), (3, 4), (4, 5), (5, 6), (6, 7), (6, 8), (7, 8)], weight (1, 2, 2, 1, 1, 1, 1, 2, 2), homology by number of edges {4: 1, 5: 1}
+ok  critical 54: 9 vertices, 10 edges, 1152 basic weights, edges [(0, 3), (0, 4), (0, 5), (1, 5), (1, 6), (2, 3), (2, 6), (4, 7), (6, 8), (7, 8)], weight (2, 1, 1, 1, 1, 1, 2, 2, 2), homology by number of edges {4: 1, 5: 1}
+ALL OK: 55 graphs
