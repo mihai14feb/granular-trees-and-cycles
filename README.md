@@ -33,9 +33,15 @@ granular (Conjecture 6.3) and ask which trees and forests are granular (Problem 
 | In characteristic p the star with 2p − 1 leaves is not granular | Remark 4 | `not_isGranular_star` |
 
 **Status.** Nothing here has been refereed. Hanlon, Moon and Park had proved that trees with at most one vertex of degree at
-least three are granular, and had confirmed the conjecture for cycles with up to 8 vertices. A search of arXiv, Zenodo, GitHub and
-the web on 24 December 2026 found no earlier answer to the two questions and no earlier formula for the total homology of
-cycles, but they may exist. The Betti numbers of cycles with up to 8 vertices were known ([OEIS A360572](https://oeis.org/A360572)); they
+least three are granular, and had confirmed the conjecture for cycles with up to 8 vertices. A search of arXiv, Zenodo, GitHub, the
+web and the literature on the Nicolai model on 24 December 2026 found no earlier answer to the two questions and no earlier formula
+for the total homology of cycles, but they may exist. The Betti numbers of cycles with up to 8 vertices were known
+([OEIS A360572](https://oeis.org/A360572)); they agree with the formula.
+
+**Relation to physics.** The complex of a cycle is the periodic Nicolai model, a supersymmetric chain of fermions, and the complex of
+a path is the open one. So the formula for cycles counts the ground states of the periodic model. For the open chain La, Schoutens and
+Shadrin proved a recursion in 2018 ([arXiv:1808.02754](https://arxiv.org/abs/1808.02754)). For the periodic chain with up to 12 sites
+the numbers were listed by [H. Katsura in 2019](http://park.itc.u-tokyo.ac.jp/hkatsura-lab/Talks/Busan_SUSY_lattice_upload.pdf); they
 agree with the formula.
 
 ## Lean
@@ -66,5 +72,5 @@ The scripts in `checks/` (Python, with numpy and networkx) are independent tests
 - `check_total.py` – Theorem 13: exact ranks for n ≤ 6, the sequence A360572 for n ≤ 8, Euler characteristics for n ≤ 9.
 - `check_char_p.py` – Remark 4 for p = 2 and p = 3.
 
-The mathematics and the code were developed with AI assistance. The formula for the total homology of cycles was first suggested
-by GPT Astra.
+The mathematics and the code were developed with AI assistance. The formula for the total homology of cycles and the relation to the
+Nicolai model were first suggested by GPT Astra.

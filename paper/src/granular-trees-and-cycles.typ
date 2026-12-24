@@ -36,7 +36,7 @@ where $con_v$ is the contraction with the coordinate of $x_v$. In words, $d$ rem
 
 A monomial is given by a set $S$ of vertices and a set $F$ of edges. Its _degree_ is $|S| + |F|$, and its _weight_ is the function $mu : V -> ZZ$ with $mu_v = [v in S] + deg_F (v)$. The differential preserves the weight, so $Ext(G)$ is the direct sum of complexes $Ext^mu (G)$. Following @hmp, $G$ is _granular_ if for every $mu$ the homology of $Ext^mu (G)$ is nonzero in at most one degree. Conjecture 6.3 of @hmp says that cycles are granular, and Problem 6.1 asks which trees, and by extension which forests, are granular.
 
-The following was known. Trees with at most one vertex of degree at least three, called spider graphs in @hmp, are granular (Theorem 3.2 there). The Betti numbers for paths are computed in @aldi, and those for stars, in characteristic zero, in @aldi24. The authors of @hmp confirmed the conjecture for cycles with up to 8 vertices. They also observed that the third tree in the figure below is not granular, and found by computer a granular tree with two vertices of degree at least three.
+The following was known. Trees with at most one vertex of degree at least three, called spider graphs in @hmp, are granular (Theorem 3.2 there). A recursion for the Betti numbers of paths was proved by La, Schoutens and Shadrin @la, in the language of the Nicolai model (see Section 9); explicit formulas are in @aldi. The Betti numbers of stars, in characteristic zero, are in @aldi24. The authors of @hmp confirmed the conjecture for cycles with up to 8 vertices. They also observed that the third tree in the figure below is not granular, and found by computer a granular tree with two vertices of degree at least three.
 
 #stmt("Theorem 1")[Over every field, all cycles $C_n$, $n >= 3$, are granular. If $mu_v in {1, 2}$ for all $v$ and $N = sum_v mu_v$, then the homology of $Ext^mu (C_n)$ lies in the part spanned by the monomials with $floor((N+1) \/ 3)$ edges. Its dimension is $2$ if $3$ divides $N$, and $1$ otherwise.]
 
@@ -178,7 +178,7 @@ Let $L_0 = 2$, $L_1 = 1$ and $L_(n+1) = L_n + L_(n-1)$ be the Lucas numbers.
 #stmt("Theorem 13")[Over every field, the homology of $frak(g)(C_n)$, $n >= 3$, has the total dimension
 $ 2^n L_n + (2^n - 4 (-1)^n) / 3. $]
 
-For $n = 3, ..., 8$ the values are $36, 116, 364, 1172, 3756, 12116$. They agree with the sums of the Betti numbers listed in @oeis. For the path with $n$ vertices the total dimension is $2^(n-1) F_(n+2)$, with Fibonacci numbers $F_n$, by @aldi.
+For $n = 3, ..., 8$ the values are $36, 116, 364, 1172, 3756, 12116$. They agree with the sums of the Betti numbers listed in @oeis, and the first four appear in @katsura as degeneracies of the periodic Nicolai model (see Section 9). For the path with $n$ vertices the total dimension is $2^(n-1) F_(n+2)$, with Fibonacci numbers $F_n$, by @hmp and @aldi; it also follows from the recursion in @la.
 
 #proof[By Theorem 1 the homology of $Ext^mu (C_n)$ lies in one degree, so its dimension is $|chi (mu)|$, where $chi (mu)$ is the Euler characteristic of $Ext^mu (C_n)$. Number the vertices by $i in ZZ \/ n$. Then
 $ sum_mu chi (mu) z^mu = product_i (1 - z_i) (1 - z_i z_(i+1)). $
@@ -249,8 +249,9 @@ The formal proof follows the steps above. Instead of the representation theory o
 
 + Lemma 8 is a version of Lemma 3.3 of @hmp, which attaches a leaf to a leaf.
 + The complexes of Section 4 with all weights 1 are chain complexes of matching complexes. The period three in Lemma 7 is the one known for independence complexes of paths and cycles @kozlov and for subdivisions of edges @csorba. The homology of the free two-step nilpotent Lie algebra, which belongs to the complete graph, was determined in @sigg.
-+ On 24 December 2026 we searched arXiv, Zenodo, GitHub and the web for earlier answers to the two questions and for a formula as in Theorem 13, and found none. We may have missed some.
-+ The mathematics and the code were developed with AI assistance. The formula in Theorem 13 was first suggested by GPT Astra.
++ Paths and cycles occur in physics. The supercharge of the Nicolai model @nicolai is $Q = sum_i c_(2i-1) c_(2i)^dagger c_(2i+1)$, where the $c_j$ are fermionic annihilation operators. If $x_i$ corresponds to $c_(2i-1)^dagger$ and $y_i$ to $c_(2i)^dagger$, then $Q$ is our differential $d$, up to signs that depend only on the orientation of the edges. The open chain with $2n - 1$ sites belongs to the path with $n$ vertices, and the periodic chain with $2n$ sites to the cycle $C_n$. Over the complex numbers the states of energy zero of $H = Q Q^dagger + Q^dagger Q$ correspond to the homology of $Q$. So Theorem 13 counts the ground states of the periodic Nicolai model, and Theorem 1 says that for fixed values of the $n$ conserved charges $mu_i$ they all have the same number of fermions. The numbers of ground states for up to 12 sites are listed in @katsura; the open chain was solved in @la. For the interpretation of the complex of any two-step nilpotent Lie algebra as supersymmetric quantum mechanics see @aldiqma.
++ On 24 December 2026 we searched arXiv, Zenodo, GitHub, the web and the literature on the Nicolai model for earlier answers to the two questions and for a formula as in Theorem 13, and found none. We may have missed some.
++ The mathematics and the code were developed with AI assistance. The formula in Theorem 13 and the relation to the Nicolai model were first suggested by GPT Astra.
 
 #set text(size: 9.6pt)
 #bibliography("refs.yml", title: "References", style: "ieee")

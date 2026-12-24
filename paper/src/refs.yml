@@ -71,3 +71,41 @@ oeis:
     type: web
     title: The On-Line Encyclopedia of Integer Sequences
   url: https://oeis.org/A360572
+nicolai:
+  type: article
+  title: Supersymmetry and spin systems
+  author: Nicolai, H.
+  date: 1976
+  page-range: 1497-1506
+  parent:
+    type: periodical
+    title: "Journal of Physics A: Mathematical and General"
+    volume: 9
+    issue: 9
+la:
+  type: article
+  title: Ground states of Nicolai and Z₂ Nicolai models
+  author: ["La, Ruben", "Schoutens, Kareljan", "Shadrin, Sergey"]
+  date: 2019
+  serial-number:
+    arxiv: "1808.02754"
+  url: https://arxiv.org/abs/1808.02754
+  parent:
+    type: periodical
+    title: "Journal of Physics A: Mathematical and Theoretical"
+    volume: 52
+    issue: 2
+katsura:
+  type: misc
+  title: "Supersymmetry breaking and Nambu–Goldstone fermions in lattice models (slides, KIAS Workshop, Busan)"
+  author: Katsura, Hosho
+  date: 2019-05-31
+  url: http://park.itc.u-tokyo.ac.jp/hkatsura-lab/Talks/Busan_SUSY_lattice_upload.pdf
+aldiqma:
+  type: article
+  title: Lie algebra cohomology and the quantum satisfiability problem
+  author: ["Aldi, Marco", "Gharibian, Sevag", "Rudolph, Dorian"]
+  date: 2026
+  serial-number:
+    arxiv: "2612.20269"
+  url: https://arxiv.org/abs/2612.20269
