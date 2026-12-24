@@ -1,0 +1,219 @@
+#set document(title: "Granularity of trees and cycles in the homology of graph Lie algebras", author: "Constantin Mihai-Valentin")
+#set page(paper: "a4", margin: (x: 2.3cm, y: 1.9cm), numbering: "1")
+#set text(font: "New Computer Modern", size: 10.5pt, lang: "en")
+#set par(justify: true, leading: 0.62em)
+#set heading(numbering: "1.")
+#show heading: set block(above: 1.4em, below: 0.8em)
+#show heading: set text(size: 12pt)
+#show link: set text(fill: rgb("#1f4e8c"))
+#set math.equation(numbering: none)
+#let stmt(name, body) = block(above: 1.1em, below: 1.1em)[*#name.* #emph(body)]
+#let proof(body) = block(above: 0.8em, below: 1.1em)[_Proof._ #body #h(1fr) $square$]
+#let Ext = $Lambda$
+#let con = $iota$
+#let shift(k) = $[#k]$
+
+#align(center)[
+  #text(size: 15.5pt, weight: "bold")[Granularity of trees and cycles \ in the homology of graph Lie algebras]
+  #v(0.3em)
+  On Problem 6.1 and Conjecture 6.3 of Hanlon, Moon and Park, arXiv:2612.37901
+  #v(0.3em)
+  #text(size: 11.5pt)[Constantin Mihai-Valentin]
+  #v(0.2em)
+  #text(size: 9.5pt)[Draft of 24 December 2026 #sym.dot.c not refereed #sym.dot.c #link("https://github.com/mihai14feb/granular-trees-and-cycles")[github.com/mihai14feb/granular-trees-and-cycles]]
+]
+#v(0.6em)
+#block(inset: (x: 1.1cm))[
+  #set text(size: 9.8pt)
+  *Abstract.* The two-step nilpotent Lie algebra of a graph has a basis consisting of the vertices and the edges, and the bracket of two adjacent vertices is the edge between them. Its homology splits into pieces indexed by weights. A graph is called granular if every piece lives in a single degree. Hanlon, Moon and Park conjectured that cycles are granular and asked which trees and forests are granular. We prove the conjecture over every field. Over a field of characteristic zero we show that a forest is granular if and only if any two vertices of degree at least three in the same component are at distance two. The conjecture and the classification of forests are verified in Lean 4.
+]
+
+= The question and the results
+
+Let $G$ be a finite simple graph with vertex set $V$ and edge set $E$, and let $K$ be a field. The Lie algebra $frak(g)(G)$ has the basis ${x_v : v in V} union {y_e : e in E}$. If $e$ is an edge with ends $u$ and $v$, the bracket of $x_u$ and $x_v$ is $plus.minus y_e$, with a sign given by a fixed orientation of $e$. All other brackets of basis elements are zero. These algebras go back to @dani. Their homology is computed by the exterior algebra $Ext(G)$ on the basis, with the Chevalley–Eilenberg differential. For $frak(g)(G)$ this differential is, up to a global sign,
+$ d = sum_(e = u v) y_e con_u con_v, $
+where $con_v$ is the contraction with the coordinate of $x_v$. In words, $d$ removes the two ends of an edge and adds the edge. Another orientation of $e$ only replaces $y_e$ by $-y_e$.
+
+A monomial is given by a set $S$ of vertices and a set $F$ of edges. Its _degree_ is $|S| + |F|$, and its _weight_ is the function $mu : V -> ZZ$ with $mu_v = [v in S] + deg_F (v)$. The differential preserves the weight, so $Ext(G)$ is the direct sum of complexes $Ext^mu (G)$. Following @hmp, $G$ is _granular_ if for every $mu$ the homology of $Ext^mu (G)$ is nonzero in at most one degree. Conjecture 6.3 of @hmp says that cycles are granular, and Problem 6.1 asks which trees, and by extension which forests, are granular.
+
+The following was known. Trees with at most one vertex of degree at least three, called spider graphs in @hmp, are granular (Theorem 3.2 there). The Betti numbers for paths are computed in @aldi. The authors of @hmp confirmed the conjecture for cycles with up to 8 vertices. They also observed that the third tree in the figure below is not granular, and found by computer a granular tree with two vertices of degree at least three.
+
+#stmt("Theorem 1")[Over every field, all cycles $C_n$, $n >= 3$, are granular. If $mu_v in {1, 2}$ for all $v$ and $N = sum_v mu_v$, then the homology of $Ext^mu (C_n)$ lies in the part spanned by the monomials with $floor((N+1) \/ 3)$ edges. Its dimension is $2$ if $3$ divides $N$, and $1$ otherwise.]
+
+#stmt("Theorem 2")[Let $K$ have characteristic zero. A forest is granular if and only if any two different vertices of degree at least three in the same component are at distance two.]
+
+In a tree, three vertices at pairwise distance two have a common neighbour. If the three have degree at least three, so does the common neighbour, and it is at distance one from them. So the theorem takes the following form for trees.
+
+#stmt("Corollary 3")[Let $K$ have characteristic zero. A tree is granular if and only if it has at most one vertex of degree at least three, or exactly two such vertices and their distance is two.]
+
+#v(0.3em)
+#align(center, image("trees.svg", width: 96%))
+
+The necessity of the condition in Theorem 2 holds over every field. The other direction needs an assumption on the characteristic.
+
+#stmt("Remark 4")[If $K$ has characteristic $p > 0$, the star with $2p - 1$ leaves is not granular. Take weight $1$ at the leaves and $p$ at the centre $u$. Let $A_j$ be the span of the monomials in which $j$ of the $2p-1$ leaves are covered by their edge and the others by their own variable. The complex is $x_u A_(p-1) -> A_p$. Both spaces have dimension $binom(2p-1, p)$, and the sum of all monomials of $A_(p-1)$, with suitable signs, is mapped to $p$ times a sum, that is, to zero. So there is homology in two degrees. For $p = 2$ this is the star with three leaves.]
+
+= Two tools
+
+We write $X shift(s)$ for a complex $X$ with all degrees raised by $s$. The signs of differentials in shifted complexes play no role. We call a complex _concentrated_ if its homology is nonzero in at most one degree.
+
+*Elimination.* Let a complex be a direct sum of graded spaces $A plus.o B plus.o R$, and write $d_(Q P)$ for the component of $d$ from $P$ to $Q$. If $d_(B A)$ is bijective, then the complex has the same homology as $R$ with the differential $d_(R R) - d_(R A) d_(B A)^(-1) d_(B R)$. In particular, if $d_(B R) = 0$ or $d_(R A) = 0$, the differential on $R$ is just $d_(R R)$. We say that $A$ and $B$ _cancel_.
+
+*Local states.* Suppose that $G$ arises from a graph $H$ by adding some vertices and edges. We write $Ext^mu (G)$ as a direct sum of spaces $m dot Ext^nu (H)$, where $m$ runs over the monomials in the new generators that have the right weight at the new vertices, and $nu$ is $mu$ minus the weight of $m$ at the old vertices. The $m$ are called _local states_. The differential of $H$ acts on each summand up to sign. The other components of $d$ change $m$. An edge between two new vertices gives a map $plus.minus 1$, and an edge from a new vertex to an old vertex $a$ gives $plus.minus con_a$. Each of these signs depends only on the states involved, because $m$ stands on the left.
+
+#stmt("Lemma 5 (extreme weights)")[If $mu_v = 0$, then $Ext^mu (G) = Ext^mu (G - v)$. If $mu_v = deg(v) + 1$, then $Ext^mu (G)$ is $Ext^nu (G - v)$ with a shift, where $nu_u = mu_u - 1$ for the neighbours $u$ of $v$ and $nu_u = mu_u$ otherwise. If $mu_v < 0$ or $mu_v > deg(v) + 1$, then $Ext^mu (G) = 0$.]
+#proof[In the first case $x_v$ and all edges at $v$ are absent, and in the second case all are present. In both cases the edges at $v$ contribute nothing to $d$.]
+
+So an induced subgraph of a granular graph is granular. Moreover, $G$ is granular if all graphs $G - v$ are granular and $Ext^mu (G)$ is concentrated for every _basic_ weight, that is, for $1 <= mu_v <= deg(v)$ at every $v$.
+
+= Paths inside a graph
+
+The three lemmas of this section hold over every field. The new vertices are always written with their local states.
+
+#stmt("Lemma 6 (splitting)")[Let $w$ be a vertex of degree 2 with neighbours $a != b$ and $mu_w = 2$. Let $G'$ be the graph in which $w$ is replaced by two adjacent vertices $w_1, w_2$ of weight 1, with $w_1$ joined to $a$ and $w_2$ joined to $b$. Then $Ext^mu (G)$ and $Ext^(mu') (G')$ have isomorphic homology in every degree.]
+#proof[Let $e = a w_1$, $g = w_1 w_2$, $f = w_2 b$, and write $x_1, x_2$ for the variables of $w_1, w_2$. The local states of $G'$ are
+$ x_1 x_2, quad y_g, quad x_1 y_f, quad y_e x_2, quad y_e y_f. $
+The map $x_1 x_2 -> y_g$ is $plus.minus 1$, and no other state is mapped to $y_g$. So these two states cancel, and the other three remain with the maps between them. The edge $w_1 w_2$ does not contribute to these maps, since $x_1$ and $x_2$ do not occur together. Replacing $x_1$ and $x_2$ by $x_w$, and $e, f$ by the edges $a w, w b$, turns the three states into $x_w y_f$, $y_e x_w$, $y_e y_f$. These are the local states of $G$, with the same maps.]
+
+#stmt("Lemma 7 (period three)")[Let $a$ and $b$ be different non-adjacent vertices, joined by a path $a - p - q - r - b$ whose inner vertices have degree 2 and weight 1. Let $G''$ be the graph with $p, q, r$ removed and the edge $a b$ added. Then the homology of $Ext^mu (G)$ is that of $Ext^mu (G'')$, shifted by two degrees; the number of edges goes up by one.]
+#proof[By Lemma 6 we may replace $q$ and $r$ by one vertex $s$ of weight 2. Let $e = a p$, $g = p s$, $f = s b$. The local states are
+$ x_p x_s y_f, quad y_g y_f, quad y_g x_s, quad y_e x_s y_f. $
+The map $x_p x_s y_f -> y_g y_f$ is $plus.minus 1$, and these two states cancel. The states $y_g x_s$ and $y_e x_s y_f$ remain. There is no direct map between them, but the elimination creates one. It is the composite of $y_g x_s -> y_g y_f$, which is $plus.minus con_b$, and $x_p x_s y_f -> y_e x_s y_f$, which is $plus.minus con_a$. So it is $plus.minus con_a con_b$ with a constant sign, the map that belongs to an edge $a b$. The state $y_g x_s$ has no weight at $a$ and $b$ and stands for "$a b$ absent". The state $y_e x_s y_f$ has weight one at both and stands for "$a b$ present". A constant change of sign in the second state gives $Ext^mu (G'')$, with two generators and one edge more in each monomial.]
+
+#stmt("Lemma 8 (legs)")[Let $x$ be a leaf whose neighbour $z$ has degree 2, let $a$ be the other neighbour of $z$, and let $mu_x = 1$. If $mu_z = 2$, then the homology of $Ext^mu (G)$ is a shift of that of $Ext^mu (G - x - z)$. If $mu_z = 1$, the same holds with $mu_a$ lowered by one.]
+#proof[Let $h = x z$ and $g = z a$. For $mu_z = 1$ the local states are $x_x x_z$, $y_h$, $x_x y_g$. The first two cancel, and the third is not mapped to $y_h$. For $mu_z = 2$ they are $y_h x_z$, $x_x x_z y_g$, $y_h y_g$. The last two cancel, and $x_x x_z y_g$ is not mapped to $y_h x_z$. In both cases one state remains.]
+
+#stmt("Proposition 9")[Disjoint unions of paths are granular over every field.]
+#proof[We use induction on the number of vertices. By Lemma 5 only basic weights matter. If there is an isolated vertex, there are none. If some component is a single edge $h = u v$, then $mu_u = mu_v = 1$, and the two local states $x_u x_v$ and $y_h$ cancel, so there is no homology. In the remaining case some leaf has a neighbour of degree 2, and Lemma 8 applies.]
+
+= Cycles: proof of Theorem 1
+
+If $mu$ is not basic, Lemma 5 leads to a path, and Proposition 9 applies. Let $mu$ be basic, so $mu_v in {1, 2}$ for all $v$, and let $N = sum_v mu_v$. By Lemma 6 we can split every vertex of weight 2, and we arrive at $C_N$ with all weights 1. As long as $N >= 6$, Lemma 7 replaces $C_N$ by $C_(N-3)$ and lowers the number of edges by one.
+
+It remains to look at $N = 3, 4, 5$ with all weights 1. Then the monomials correspond to the matchings of $C_N$, and the numbers of matchings with $0, 1, 2$ edges are $(1, 3)$, $(1, 4, 2)$ and $(1, 5, 5)$. In all three cases $d$ is injective on the first space, since the empty matching is mapped to the sum of all $plus.minus$ edges.
+
+- $N = 3$: the homology has dimension $3 - 1 = 2$ and lies at one edge.
+- $N = 4$: every edge is mapped to $plus.minus$ the perfect matching that contains it, so $d$ is surjective at the end. The homology has dimension $4 - 1 - 2 = 1$ and lies at one edge.
+- $N = 5$: join two edges of $C_5$ if they are disjoint. This gives a 5-cycle, whose edges are the matchings with two edges. An element of the kernel of $d$ on the span of the edges is determined by one of its five coefficients, since the graph is connected and all coefficients of $d$ are $plus.minus 1$. So the kernel is the line $d(x_1 x_2 x_3 x_4 x_5)$. The homology is zero at one edge and has dimension $5 - 4 = 1$ at two edges.
+
+Thus the homology lies at $floor((N+1) \/ 3)$ edges for $N = 3, 4, 5$, and then for all $N$. A monomial with $N = sum_v mu_v$ and $j$ edges has degree $N - j$, so the homology is concentrated. #h(1fr) $square$
+
+= Leaves at a vertex
+
+From now on $K$ has characteristic zero. Let $H$ be a graph with a vertex $u$, and let $G$ be $H$ with $a >= 0$ new leaves at $u$, all of weight 1. Each leaf $i$ is in the state $x_i$ or $y_i$, where $y_i$ is the variable of its edge. So the local states form the space $(K^2)^(times.o a)$, and
+$ d = plus.minus d_H + E times.o con_u, $
+where $E$ sends $x_i$ to $y_i$ and acts as a derivation. Both states are odd, so no further signs occur. This $E$ is the raising operator of $frak(s l)_2$ on the $a$-th tensor power of its two-dimensional representation. Therefore $(K^2)^(times.o a)$ is a direct sum of strings
+$ v_0 arrow.r v_1 arrow.r dots.c arrow.r v_p arrow.r 0, quad quad p = a - 2j, quad 0 <= j <= a \/ 2, $
+where $v_i$ has $j + i$ leaves in the state $y$. Every $j$ in this range occurs. So $Ext^mu (G)$ is, up to a constant shift by $a$, a direct sum of the complexes
+$ plus.o.big_(i = 0)^p v_i dot Ext(H), quad d(v_i omega) = plus.minus v_i dot d omega + v_(i+1) dot con_u omega, $
+where $v_i$ counts as weight $j + i$ at $u$ and as degree $0$. We put $m = mu_u$ and $s = m - j$, the weight at $u$ that is left for the string.
+
+In the next two lemmas _copies_ means a direct sum of one or more copies, the homology is given up to the constant shift by $a$, and $nu$ is the restriction of $mu$ to the old vertices.
+
+#stmt("Lemma 10 (star)")[Let $G$ be the disjoint union of $X$ and a star with centre $u$ and $a$ leaves, all of weight 1. The homology of $Ext^mu (G)$ consists of copies of the homology of $Ext^nu (X)$ if $0 <= 2m <= a$, of copies of the same with shift $shift(1)$ if $a + 2 <= 2m <= 2a + 2$, and is zero otherwise.]
+#proof[In a string the states at $u$ are $v_s$ and $v_(s-1) x_u$, as far as these $v_i$ exist. If both exist, that is, for $1 <= s <= p$, they cancel. For $s = 0$ only $v_0$ is left, and for $s = p + 1$ only $v_p x_u$. The first case means $j = m$, which is possible for $0 <= 2 m <= a$. The second means $j = a + 1 - m$, which is possible for $a + 2 <= 2m <= 2a + 2$.]
+
+#stmt("Lemma 11 (star joined to a vertex)")[Let $w$ be a vertex of $X$, and let $G$ be $X$ with a new vertex $u$ that is joined to $w$ and has $a$ further leaves, all of weight 1. Let $nu'$ be $nu$ lowered by one at $w$. The homology of $Ext^mu (G)$ consists of
+#v(0.2em)
+#h(1em) _(low)_ #h(0.4em) copies of $Ext^nu (X)$ and copies of $Ext^(nu') (X) shift(1)$, #h(0.4em) if $2 m <= a + 1$; #linebreak()
+#h(1em) _(middle)_ #h(0.4em) copies of $Ext(X^+)$, where $X^+$ is $X$ with a new leaf of weight 1 at $w$, #h(0.4em) if $2 m = a + 2$; #linebreak()
+#h(1em) _(high)_ #h(0.4em) copies of $Ext^nu (X) shift(1)$ and copies of $Ext^(nu') (X) shift(2)$, #h(0.4em) if $2 m >= a + 3$. #linebreak()
+#v(0.2em)
+In the first and the last case one or both kinds may be missing.]
+#proof[Let $y$ be the variable of the edge $u w$. In a string the states at $u$ are
+$ v_s, quad v_(s-1) x_u, quad v_(s-1) y, quad v_(s-2) x_u y, $
+as far as these $v_i$ exist. The maps are $v_(s-1) x_u -> v_s$ and $v_(s-2) x_u y -> v_(s-1) y$, both $plus.minus 1$, and $v_(s-1) x_u -> v_(s-1) y$, which is $plus.minus con_w$. States with $y$ belong to $Ext^(nu') (X)$, the others to $Ext^nu (X)$.
+
+- $s = 0$: only $v_0$ is left. This happens for $j = m$, so it needs $2 m <= a$.
+- $s = 1 <= p$: here $v_0 x_u$ and $v_1$ cancel, and $v_0 y$ is left. This happens for $j = m - 1$ and needs $2 m <= a + 1$.
+- $s = 1$, $p = 0$: the states $v_0 x_u$ and $v_0 y$ with the map $plus.minus con_w$ form the complex of $X^+$, where $u$ is the new leaf. This happens for $j = m - 1$ and $2 m = a + 2$.
+- $2 <= s <= p$: the four states cancel in pairs.
+- $s = p + 1 >= 2$: here $v_(p-1) x_u y$ and $v_p y$ cancel, and $v_p x_u$ is left. This happens for $j = a + 1 - m$ and needs $2 m >= a + 3$.
+- $s = p + 2$: only $v_p x_u y$ is left. This happens for $j = a + 2 - m$ and needs $2 m >= a + 4$.
+
+For all other $s$ there are no states.]
+
+#stmt("Proposition 12 (double star)")[Let $G$ be the disjoint union of a graph $Z$ and a path $u - w - v$ with $a$ further leaves at $u$ and $b$ further leaves at $v$. If the leaves have weight 1 and $Ext^nu (Z)$ is concentrated, where $nu$ is the restriction of $mu$ to $Z$, then $Ext^mu (G)$ is concentrated.]
+#proof[Let $t = mu_w$, and let $kappa$ be the degree of the homology of $Ext^nu (Z)$. If this homology is zero, all complexes below are acyclic. All degrees below are up to a constant that depends only on the leaves and on $mu_v$.
+
+Let $W_i$ be the disjoint union of $Z$ and a star with centre $w$ and $i$ leaves. By Lemma 10 the homology of $W_i$ with weight $t$ at $w$ lies in the following degrees; a dash means that there is none.
+
+#align(center, table(columns: 5, align: center, stroke: none, inset: (x: 11pt, y: 3.6pt),
+  table.hline(stroke: 0.7pt),
+  [], [$t = 0$], [$t = 1$], [$t = 2$], [$t = 3$],
+  table.hline(stroke: 0.4pt),
+  [$W_0$], [$kappa$], [$kappa + 1$], [–], [–],
+  [$W_1$], [$kappa$], [–], [$kappa + 1$], [–],
+  [$W_2$], [$kappa$], [$kappa$], [$kappa + 1$], [$kappa + 1$],
+  table.hline(stroke: 0.7pt)))
+
+Let $X$ be $W_0$ with $v$ and its leaves attached to $w$. We apply Lemma 11 at $v$. In the low and in the high case, the homology of $X$ with weight $t$ at $w$ comes from $W_0$ with weight $t$ and from $W_0 shift(1)$ with weight $t - 1$. So it lies in degree $kappa + t$ for $t = 0, 1, 2$ and is zero for other $t$. In the middle case it comes from $W_1$, so it lies in degree $kappa$ for $t = 0$, in degree $kappa + 1$ for $t = 2$, and is zero otherwise. In all cases:
+
+#h(1em) (T) #h(0.3em) the homology of $X$ is concentrated for each $t$, and if it is nonzero for $t - 1$ and for $t$, its degree for $t$ is one higher than its degree for $t - 1$.
+
+Next, $X^+$ is $W_1$ with $v$ and its leaves attached to $w$. In the low and in the high case its homology for $t$ comes from $W_1$ with weight $t$ and from $W_1 shift(1)$ with weight $t - 1$. By the second row of the table at most one of these is nonzero. In the middle case it comes from $W_2$. So the homology of $X^+$ is concentrated for each $t$.
+
+Finally, $G$ is $X$ with $u$ and its leaves attached to $w$. We apply Lemma 11 at $u$. In the middle case the homology comes from $X^+$ and is concentrated. In the low case it comes from $X$ with weight $t$ and from $X shift(1)$ with weight $t - 1$, and by (T) both lie in the same degree. The high case is the same with one more shift.]
+
+= Forests: proof of Theorem 2
+
+*Sufficiency.* Let $F$ be a forest in which any two vertices of degree at least three in the same component are at distance two. We show by induction on the number of vertices that $F$ is granular. Removing a vertex does not destroy the condition: distances in a forest do not change as long as the vertices stay connected, and degrees do not grow. So by Lemma 5 it is enough to consider a basic weight $mu$. Then there are no isolated vertices, and all leaves have weight 1.
+
+If a component is a single edge, there is no homology, as in the proof of Proposition 9. If some leaf has a neighbour of degree 2, we use Lemma 8. Otherwise every leaf is attached to a vertex of degree at least three. Take a longest path in some component. Its ends are leaves; let $u$ and $v$ be their neighbours on the path. Since the path is longest, all neighbours of $u$ except at most one are leaves, and the same holds for $v$. If $u = v$, the longest path has two edges, so the component is a star, and Lemma 10 applies with the induction hypothesis for the rest of $F$. If $u != v$, then $u$ and $v$ are at distance two. Let $w$ be their common neighbour. It is at distance one from $u$, so its degree is 2. Hence the component is a double star as in Proposition 12, which applies with the induction hypothesis for the rest of $F$.
+
+*Necessity.* This part works over every field. Suppose that $u != v$ are vertices of degree at least three in the same component of a forest, at distance $delta != 2$. Take the path between them, two more neighbours of $u$, and two more neighbours of $v$. The subgraph induced on these vertices is the tree $D_delta$ that consists of a path with $delta$ edges and two further leaves at each end. By Lemma 5 it is enough to show that $D_delta$ is not granular.
+
+Let $delta = 1$ and let all weights be 1. The monomials correspond to the matchings of $D_1$. There are $1, 5, 4$ matchings with $0, 1, 2$ edges. The edge $u v$ is mapped to zero, since no edge is disjoint from it. A matching with two edges consists of a leaf edge at $u$ and a leaf edge at $v$. As in the case $N = 5$ of Section 4, the map from the span of the four leaf edges to the span of these four matchings has a kernel of dimension at most one, and the image of the empty matching shows that it is exactly one. So $d$ has rank $3$ there, and the homology has dimension $5 - 3 - 1 = 1$ at one edge and $4 - 3 = 1$ at two edges.
+
+Let $delta >= 3$. There are $delta - 1$ inner vertices on the path. We give them weights in ${1, 2}$ and all other vertices weight 1. The sum of the inner weights can be any of the $delta$ consecutive numbers $delta - 1, ..., 2 (delta - 1)$, and we choose it divisible by three, say $3 k$ with $k >= 1$. Lemma 6 turns the tree into $D_(3k+1)$ with all weights 1. Lemma 7, applied $k$ times, leads to $D_1$ with all weights 1. So there is homology in two different degrees. #h(1fr) $square$
+
+For $delta = 2$ there is only one inner vertex, and its weight, 1 or 2, is not divisible by three. This is why distance two is the exception.
+
+= Formal verification
+
+Granularity of cycles, the number of edges in Theorem 1, Theorem 2 and Corollary 3 are verified in Lean 4 with Mathlib, both v4.35.0. The dimensions in Theorem 1 and Remark 4 are proved here on paper only. The Lie algebra `GraphLie K G`, its exterior algebra and the differential are defined in the file `GraphLie.lean`, which does not depend on the rest of the project. It contains proofs that `GraphLie K G` is a Lie algebra, that the bracket is the one described in Section 1, and that the differential satisfies the usual formula
+$ d (m_1 and dots.c and m_r) = sum_(i < j) (-1)^(i+j-1) [m_i, m_j] and m_1 and dots.c hat(m)_i dots.c hat(m)_j dots.c and m_r. $
+The property `IsGranular K G` is stated in these terms. The main statements are:
+
+#block(fill: luma(246), inset: 9pt, radius: 3pt, width: 100%)[
+  #set text(size: 8.6pt)
+  #set par(justify: false)
+```lean
+theorem isGranular_cycleGraph (n : ℕ) : IsGranular K (SimpleGraph.cycleGraph (n + 3))
+
+theorem isGranular_forest_iff [CharZero K] (hG : G.IsAcyclic) : IsGranular K G ↔
+    ∀ u v, u ≠ v → 3 ≤ G.degree u → 3 ≤ G.degree v → G.Reachable u v → G.dist u v = 2
+
+theorem isGranular_tree_iff [CharZero K] (hG : G.IsTree) : IsGranular K G ↔
+    (∀ u v, 3 ≤ G.degree u → 3 ≤ G.degree v → u = v) ∨
+    ∃ u v, u ≠ v ∧ G.dist u v = 2 ∧ ∀ w, 3 ≤ G.degree w ↔ w = u ∨ w = v
+```
+]
+
+The formal proof follows the steps above. Instead of the representation theory of $frak(s l)_2$ it splits off the strings of Section 5 one leaf at a time.
+
+#align(center, table(columns: 2, align: (left, left), stroke: none, inset: (x: 9pt, y: 3.6pt),
+  table.hline(stroke: 0.7pt),
+  [*In this note*], [*In Lean* (namespace `Granular`)],
+  table.hline(stroke: 0.4pt),
+  [Definitions, formula for $d$], [`GraphLie`, `GraphLie.d`, `GraphLie.d_formula`, `IsGranular`],
+  [Lemma 5], [`Cx.gcx_restrict` (weight 0)],
+  [Lemmas 6 and 7], [`PathRules.lean`, `Cycle.lean`],
+  [Lemma 8], [`Cx.gran_leg`],
+  [Theorem 1], [`isGranular_cycleGraph`, `cycleGraph_degree`],
+  [Strings, Lemmas 10 and 11], [`Cx.exact_cones`, `Cx.star_at`, `Cx.hang_at_low`, `_mid`, `_high`],
+  [Proposition 12], [`Cx.gran_double`],
+  [Theorem 2, sufficiency], [`Cx.gran_forest`],
+  [Theorem 2, necessity, every field], [`Cx.close_of_gran`],
+  [Theorem 2, Corollary 3], [`isGranular_forest_iff`, `isGranular_tree_iff`],
+  table.hline(stroke: 0.7pt)))
+
+= Remarks
+
++ Lemma 8 is a version of Lemma 3.3 of @hmp, which attaches a leaf to a leaf.
++ The complexes of Section 4 with all weights 1 are chain complexes of matching complexes. The period three in Lemma 7 is the one known for independence complexes of paths and cycles @kozlov and for subdivisions of edges @csorba. The homology of the free two-step nilpotent Lie algebra, which belongs to the complete graph, was determined in @sigg.
++ On 24 December 2026 we searched arXiv, Zenodo, GitHub and the web for earlier answers to the two questions and found none. We may have missed some.
++ The mathematics and the code were developed with AI assistance.
+
+#set text(size: 9.6pt)
+#bibliography("refs.yml", title: "References", style: "ieee")

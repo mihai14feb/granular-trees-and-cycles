@@ -1,0 +1,10 @@
+trees with 3 vertices: 1 granular, 0 not granular, always as predicted
+trees with 4 vertices: 2 granular, 0 not granular, always as predicted
+trees with 5 vertices: 3 granular, 0 not granular, always as predicted
+trees with 6 vertices: 5 granular, 1 not granular, always as predicted
+trees with 7 vertices: 9 granular, 2 not granular, always as predicted
+cycle with 3 vertices: 40 weights, all concentrated, degrees and dimensions as in Theorem 1
+cycle with 4 vertices: 134 weights, all concentrated, degrees and dimensions as in Theorem 1
+cycle with 5 vertices: 464 weights, all concentrated, degrees and dimensions as in Theorem 1
+cycle with 6 vertices: 1582 weights, all concentrated, degrees and dimensions as in Theorem 1
+seed 2: Lemma 11 holds with multiplicities on 1086 random graphs, 252435 weights

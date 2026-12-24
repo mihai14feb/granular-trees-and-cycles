@@ -1,0 +1,2 @@
+seed 1 lemma 6 (splitting): 18 graphs, 756 weights, no exception; edge shifts seen [0]
+seed 1 lemma 7 (period three): 25 graphs, 1956 weights, no exception; edge shifts seen [1]

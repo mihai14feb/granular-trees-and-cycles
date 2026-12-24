@@ -1,0 +1,56 @@
+hmp:
+  type: article
+  title: On the Homology of two-step nilpotent Lie algebras indexed by trees
+  author: ["Hanlon, Philip", "Moon, Alex", "Park, GaYee"]
+  date: 2026
+  serial-number:
+    arxiv: "2612.37901"
+  url: https://arxiv.org/abs/2612.37901
+dani:
+  type: article
+  title: Anosov automorphisms on compact nilmanifolds associated with graphs
+  author: ["Dani, S. G.", "Mainkar, M. G."]
+  date: 2005
+  page-range: 2235-2251
+  parent:
+    type: periodical
+    title: Transactions of the American Mathematical Society
+    volume: 357
+kozlov:
+  type: article
+  title: Complexes of directed trees
+  author: Kozlov, D. N.
+  date: 1999
+  page-range: 112-122
+  parent:
+    type: periodical
+    title: Journal of Combinatorial Theory, Series A
+    volume: 88
+csorba:
+  type: article
+  title: Subdivision yields Alexander duality on independence complexes
+  author: Csorba, P.
+  date: 2009
+  parent:
+    type: periodical
+    title: Electronic Journal of Combinatorics
+    volume: 16
+    issue: 2
+sigg:
+  type: article
+  title: Laplacian and homology of free two-step nilpotent Lie algebras
+  author: Sigg, S.
+  date: 1996
+  page-range: 144-161
+  parent:
+    type: periodical
+    title: Journal of Algebra
+    volume: 185
+aldi:
+  type: article
+  title: Poincaré polynomials of nilmanifolds associated with path graphs
+  author: ["Aldi, Marco", "Bevins, Samuel", "Chatzitheodoridis, Eleftherios", "Da Silva, Sergio", "Frias, Quincy", "Mejía Gómez, Tomás"]
+  date: 2026
+  serial-number:
+    arxiv: "2611.17014"
+  url: https://arxiv.org/abs/2611.17014

@@ -1,0 +1,8 @@
+$ granular.py trees 9 (summary lines)
+n=3: granular 1, minimal non-granular 0  [0s]
+n=4: granular 2, minimal non-granular 0  [0s]
+n=5: granular 3, minimal non-granular 0  [0s]
+n=6: granular 5, minimal non-granular 1  [0s]
+n=7: granular 9, minimal non-granular 0  [0s]
+n=8: granular 14, minimal non-granular 1  [1s]
+n=9: granular 25, minimal non-granular 1  [3s]
