@@ -193,40 +193,46 @@ noncomputable def addEdge (F : Model C S D) {e : G.edgeSet} (he : Sum.inr e ∉ 
     simp [F.anti, dEdge, con_other, ι_mul_swap (basis K (.inr e)) (basis K (.inr f)), mul_add]
     abel
 
+omit [Fintype G.edgeSet] in
+/-- A model with all generators hits every piece. -/
+theorem surj (F : Model C Set.univ D) {ν : V → ℤ} {l : ℤ} {z : ExteriorAlgebra K (GraphLie K G)} (hz : z ∈ piece K G ν l) :
+    ∃ m ∈ C.W ν l, F.f m = z := by
+  induction hz using Submodule.span_induction with
+  | mem w h =>
+    obtain ⟨s, rfl, rfl, rfl⟩ := h
+    induction s with
+    | nil => simpa [mono] using F.one
+    | cons g s ih =>
+      obtain ⟨m, h1, h2⟩ := ih
+      obtain ⟨m', h3, h4⟩ := F.mul g (Set.mem_univ g) h1
+      refine ⟨m', Cx.mem_congr h3 ?_ ?_, by rw [h4, h2, mono_cons]⟩
+      · rw [List.map_cons, List.sum_cons, add_comm]
+      · rw [List.length_cons]; push_cast; rfl
+  | zero => exact ⟨0, Submodule.zero_mem _, map_zero _⟩
+  | add a b _ _ ha hb =>
+    obtain ⟨m, h1, h2⟩ := ha
+    obtain ⟨m', h3, h4⟩ := hb
+    exact ⟨m + m', Submodule.add_mem _ h1 h3, by rw [map_add, h2, h4]⟩
+  | smul c a _ ha =>
+    obtain ⟨m, h1, h2⟩ := ha
+    exact ⟨c • m, Submodule.smul_mem _ _ h1, by rw [map_smul, h2]⟩
+
+omit [Fintype G.edgeSet] in
+theorem injective (F : Model C S D) {a b : C.M} (h : F.f a = F.f b) : a = b :=
+  sub_eq_zero.1 (F.inj _ (by rw [map_sub, h, sub_self]))
+
 /-- A model with all generators computes the homology of the Lie algebra. -/
 theorem exact_iff (F : Model C Set.univ (GraphLie.d (K := K) (G := G))) (μ : V → ℤ) (k : ℤ) :
     C.Exact μ k ↔ ∀ z ∈ piece K G μ k, GraphLie.d z = 0 → ∃ y ∈ piece K G μ (k + 1), GraphLie.d y = z := by
-  have surj : ∀ {ν : V → ℤ} {l : ℤ}, ∀ z ∈ piece K G ν l, ∃ m ∈ C.W ν l, F.f m = z := by
-    intro ν l z hz
-    induction hz using Submodule.span_induction with
-    | mem w h =>
-      obtain ⟨s, rfl, rfl, rfl⟩ := h
-      induction s with
-      | nil => simpa [mono] using F.one
-      | cons g s ih =>
-        obtain ⟨m, h1, h2⟩ := ih
-        obtain ⟨m', h3, h4⟩ := F.mul g (Set.mem_univ g) h1
-        refine ⟨m', Cx.mem_congr h3 ?_ ?_, by rw [h4, h2, mono_cons]⟩
-        · rw [List.map_cons, List.sum_cons, add_comm]
-        · rw [List.length_cons]; push_cast; rfl
-    | zero => exact ⟨0, Submodule.zero_mem _, map_zero _⟩
-    | add a b _ _ ha hb =>
-      obtain ⟨m, h1, h2⟩ := ha
-      obtain ⟨m', h3, h4⟩ := hb
-      exact ⟨m + m', Submodule.add_mem _ h1 h3, by rw [map_add, h2, h4]⟩
-    | smul c a _ ha =>
-      obtain ⟨m, h1, h2⟩ := ha
-      exact ⟨c • m, Submodule.smul_mem _ _ h1, by rw [map_smul, h2]⟩
-  have inj : ∀ {a b}, F.f a = F.f b → a = b := fun h => sub_eq_zero.1 (F.inj _ (by rw [map_sub, h, sub_self]))
   constructor
   · intro H z hz dz
-    obtain ⟨m, hm, rfl⟩ := surj z hz
+    obtain ⟨m, hm, rfl⟩ := F.surj hz
     obtain ⟨y, hy, rfl⟩ := H m hm (F.inj _ (by rw [F.d, dz]))
     exact ⟨F.f y, F.W hy, (F.d y).symm⟩
   · intro H m hm dm
     obtain ⟨y, hy, e⟩ := H (F.f m) (F.W hm) (by rw [← F.d, dm, map_zero])
-    obtain ⟨y', hy', rfl⟩ := surj y hy
-    exact ⟨y', hy', inj (by rw [F.d, e])⟩
+    obtain ⟨y', hy', rfl⟩ := F.surj hy
+    exact ⟨y', hy', F.injective (by rw [F.d, e])⟩
 
 end Model
 
@@ -251,8 +257,10 @@ noncomputable def modelE (vs : List V) (hv : vs.Nodup) : ∀ es : List G.edgeSet
 
 variable [Fintype V]
 
-theorem gcx_exact_iff (μ : V → ℤ) (k : ℤ) : (Cx.gcx K G Finset.univ).Exact μ k ↔
-    ∀ z ∈ piece K G μ k, GraphLie.d z = 0 → ∃ y ∈ piece K G μ (k + 1), GraphLie.d y = z := by
+variable (K G) in
+/-- The complex built step by step is a model of the exterior algebra. -/
+theorem gcx_model : ∃ C : Cx K V, Cx.Eqv (Cx.gcx K G Finset.univ) C ∧
+    Nonempty (Model C Set.univ (GraphLie.d (K := K) (G := G))) := by
   set vs := (Finset.univ : Finset V).toList
   set es := (Finset.univ : Finset G.edgeSet).toList
   have h1 : Cx.Eqv (Cx.gcx K G Finset.univ) (Cx.gr Cx.pt vs (es.map ends)) := by
@@ -265,8 +273,12 @@ theorem gcx_exact_iff (μ : V → ℤ) (k : ℤ) : (Cx.gcx K G Finset.univ).Exac
     ext g; rcases g with v | e <;> simp [vs, es]
   have hD : (es.map dEdge).sum = GraphLie.d (K := K) (G := G) := by
     rw [GraphLie.d, ← Finset.sum_map_toList]
-  have F := modelE (K := K) (G := G) vs (Finset.nodup_toList _) es (Finset.nodup_toList _)
-  rw [h1.exact_iff, (F.cast hS hD).exact_iff]
+  exact ⟨_, h1, ⟨(modelE vs (Finset.nodup_toList _) es (Finset.nodup_toList _)).cast hS hD⟩⟩
+
+theorem gcx_exact_iff (μ : V → ℤ) (k : ℤ) : (Cx.gcx K G Finset.univ).Exact μ k ↔
+    ∀ z ∈ piece K G μ k, GraphLie.d z = 0 → ∃ y ∈ piece K G μ (k + 1), GraphLie.d y = z := by
+  obtain ⟨C, h, ⟨F⟩⟩ := gcx_model K G
+  rw [h.exact_iff, F.exact_iff]
 
 /-- A graph is granular if and only if the complex built step by step is. -/
 theorem isGranular_iff : IsGranular K G ↔ (Cx.gcx K G Finset.univ).Gran := by

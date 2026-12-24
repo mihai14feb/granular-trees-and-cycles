@@ -54,3 +54,20 @@ aldi:
   serial-number:
     arxiv: "2611.17014"
   url: https://arxiv.org/abs/2611.17014
+aldi24:
+  type: article
+  title: On the cohomology of Lie algebras associated with graphs
+  author: ["Aldi, Marco", "Butler, Andrew", "Gardiner, Jordan", "Grandini, Daniele", "Lichtenwalner, Monica", "Pan, Kevin"]
+  date: 2024
+  serial-number:
+    arxiv: "2402.14188"
+  url: https://arxiv.org/abs/2402.14188
+oeis:
+  type: web
+  title: Lie-Betti numbers of the cycle graph, sequence A360572
+  author: Bevins, Samuel J.
+  date: 2023
+  parent:
+    type: web
+    title: The On-Line Encyclopedia of Integer Sequences
+  url: https://oeis.org/A360572

@@ -25,7 +25,7 @@
 #v(0.6em)
 #block(inset: (x: 1.1cm))[
   #set text(size: 9.8pt)
-  *Abstract.* The two-step nilpotent Lie algebra of a graph has a basis consisting of the vertices and the edges, and the bracket of two adjacent vertices is the edge between them. Its homology splits into pieces indexed by weights. A graph is called granular if every piece lives in a single degree. Hanlon, Moon and Park conjectured that cycles are granular and asked which trees and forests are granular. We prove the conjecture over every field. Over a field of characteristic zero we show that a forest is granular if and only if any two vertices of degree at least three in the same component are at distance two. The conjecture and the classification of forests are verified in Lean 4.
+  *Abstract.* The two-step nilpotent Lie algebra of a graph has a basis consisting of the vertices and the edges, and the bracket of two adjacent vertices is the edge between them. Its homology splits into pieces indexed by weights. A graph is called granular if every piece lives in a single degree. Hanlon, Moon and Park conjectured that cycles are granular and asked which trees and forests are granular. We prove the conjecture over every field. Over a field of characteristic zero we show that a forest is granular if and only if any two vertices of degree at least three in the same component are at distance two. We also determine the total dimension of the homology for cycles; it is $2^n L_n + (2^n - 4 (-1)^n) \/ 3$, where $L_n$ is the $n$-th Lucas number. The theorems are verified in Lean 4.
 ]
 
 = The question and the results
@@ -36,7 +36,7 @@ where $con_v$ is the contraction with the coordinate of $x_v$. In words, $d$ rem
 
 A monomial is given by a set $S$ of vertices and a set $F$ of edges. Its _degree_ is $|S| + |F|$, and its _weight_ is the function $mu : V -> ZZ$ with $mu_v = [v in S] + deg_F (v)$. The differential preserves the weight, so $Ext(G)$ is the direct sum of complexes $Ext^mu (G)$. Following @hmp, $G$ is _granular_ if for every $mu$ the homology of $Ext^mu (G)$ is nonzero in at most one degree. Conjecture 6.3 of @hmp says that cycles are granular, and Problem 6.1 asks which trees, and by extension which forests, are granular.
 
-The following was known. Trees with at most one vertex of degree at least three, called spider graphs in @hmp, are granular (Theorem 3.2 there). The Betti numbers for paths are computed in @aldi. The authors of @hmp confirmed the conjecture for cycles with up to 8 vertices. They also observed that the third tree in the figure below is not granular, and found by computer a granular tree with two vertices of degree at least three.
+The following was known. Trees with at most one vertex of degree at least three, called spider graphs in @hmp, are granular (Theorem 3.2 there). The Betti numbers for paths are computed in @aldi, and those for stars, in characteristic zero, in @aldi24. The authors of @hmp confirmed the conjecture for cycles with up to 8 vertices. They also observed that the third tree in the figure below is not granular, and found by computer a granular tree with two vertices of degree at least three.
 
 #stmt("Theorem 1")[Over every field, all cycles $C_n$, $n >= 3$, are granular. If $mu_v in {1, 2}$ for all $v$ and $N = sum_v mu_v$, then the homology of $Ext^mu (C_n)$ lies in the part spanned by the monomials with $floor((N+1) \/ 3)$ edges. Its dimension is $2$ if $3$ divides $N$, and $1$ otherwise.]
 
@@ -52,6 +52,8 @@ In a tree, three vertices at pairwise distance two have a common neighbour. If t
 The necessity of the condition in Theorem 2 holds over every field. The other direction needs an assumption on the characteristic.
 
 #stmt("Remark 4")[If $K$ has characteristic $p > 0$, the star with $2p - 1$ leaves is not granular. Take weight $1$ at the leaves and $p$ at the centre $u$. Let $A_j$ be the span of the monomials in which $j$ of the $2p-1$ leaves are covered by their edge and the others by their own variable. The complex is $x_u A_(p-1) -> A_p$. Both spaces have dimension $binom(2p-1, p)$, and the sum of all monomials of $A_(p-1)$, with suitable signs, is mapped to $p$ times a sum, that is, to zero. So there is homology in two degrees. For $p = 2$ this is the star with three leaves.]
+
+The total dimension of the homology for cycles is given in Theorem 13.
 
 = Two tools
 
@@ -169,11 +171,37 @@ Let $delta >= 3$. There are $delta - 1$ inner vertices on the path. We give them
 
 For $delta = 2$ there is only one inner vertex, and its weight, 1 or 2, is not divisible by three. This is why distance two is the exception.
 
+= The total homology of a cycle
+
+Let $L_0 = 2$, $L_1 = 1$ and $L_(n+1) = L_n + L_(n-1)$ be the Lucas numbers.
+
+#stmt("Theorem 13")[Over every field, the homology of $frak(g)(C_n)$, $n >= 3$, has the total dimension
+$ 2^n L_n + (2^n - 4 (-1)^n) / 3. $]
+
+For $n = 3, ..., 8$ the values are $36, 116, 364, 1172, 3756, 12116$. They agree with the sums of the Betti numbers listed in @oeis. For the path with $n$ vertices the total dimension is $2^(n-1) F_(n+2)$, with Fibonacci numbers $F_n$, by @aldi.
+
+#proof[By Theorem 1 the homology of $Ext^mu (C_n)$ lies in one degree, so its dimension is $|chi (mu)|$, where $chi (mu)$ is the Euler characteristic of $Ext^mu (C_n)$. Number the vertices by $i in ZZ \/ n$. Then
+$ sum_mu chi (mu) z^mu = product_i (1 - z_i) (1 - z_i z_(i+1)). $
+Since $1 - z_i z_(i+1)$ is the product of the row $(1, -z_i)$ and the column $(1, z_(i+1))^T$, this is the trace of the product of the matrices $(1 - z_i) (1, z_i)^T (1, -z_i) = A_0 + A_1 z_i + A_2 z_i^2 + A_3 z_i^3$ with
+$ A_0 = mat(1, 0; 0, 0), quad A_1 = mat(-1, -1; 1, 0), quad A_2 = mat(0, 1; -1, -1), quad A_3 = mat(0, 0; 0, 1). $
+So $chi (mu) = tr (A_(mu_1) dots.c A_(mu_n))$ for $mu in {0, 1, 2, 3}^n$, and $chi (mu) = 0$ for all other $mu$. Note that $A_2 = A_1^2$ and $A_1^3 = 1$. We add up the numbers $|chi (mu)|$ in two parts.
+
+_All $mu_i$ are $1$ or $2$._ Then $chi (mu) = tr (A_1^N)$ with $N = sum_i mu_i$, which is $2$ if $3$ divides $N$, and $-1$ otherwise. The first case occurs for $(2^n + 2 (-1)^n) \/ 3$ of the $2^n$ weights. The sum of the absolute values is
+$ S_1 = 2^n + (2^n + 2 (-1)^n) / 3. $
+
+_Some $mu_i$ is $0$ or $3$._ The matrices $A_0$ and $A_3$ are the projections to the two coordinates. So $chi (mu)$ is a product of entries of the matrices $A_1^s$, one entry for each, possibly empty, stretch of letters $1, 2$ between two consecutive letters $0, 3$. All these entries are $0$ or $plus.minus 1$, so we may replace them by their absolute values. Let $B_m$ be the sum of the entrywise absolute values of the matrices $A_(w_1) dots.c A_(w_m)$ over all $w in {1, 2}^m$. Of these matrices, $c_1 = (2^m - (-1)^m) \/ 3$ are equal to $A_1$, as many to $A_2$, and $c_0 = c_1 + (-1)^m$ to the unit matrix. Hence
+$ B_m = mat(c_0 + c_1, 2 c_1; 2 c_1, c_0 + c_1), quad "with eigenvalues" quad c_0 + 3 c_1 = (4 dot 2^m - (-1)^m) / 3 quad "and" quad c_0 - c_1 = (-1)^m. $
+Let $B(z) = sum_m B_m z^m$. We count the weights with exactly $k >= 1$ letters $0, 3$ together with a choice of one of these $k$ letters. There are $n$ positions for the chosen letter, and then the lengths of the $k$ stretches add up to $n - k$. So these weights contribute $n / k$ times the coefficient of $z^n$ in $tr ((z B(z))^k)$, and the sum over $k$ is $n$ times the coefficient of $z^n$ in $-log det (1 - z B(z))$. The eigenvalues of $B(z)$ are $(1 + 2 z) \/ ((1 - 2 z)(1 + z))$ and $1 \/ (1 + z)$, which gives
+$ det (1 - z B(z)) = (1 - 2 z - 4 z^2) / ((1 - 2 z) (1 + z)^2). $
+The numerator is $(1 - 2 phi z)(1 - 2 psi z)$ with $phi, psi = (1 plus.minus sqrt(5)) \/ 2$, and $phi^n + psi^n = L_n$. So the second part is
+$ S_2 = 2^n L_n - 2^n - 2 (-1)^n, $
+and $S_1 + S_2$ is the number in the theorem.]
+
 = Formal verification
 
-Granularity of cycles, the number of edges in Theorem 1, Theorem 2 and Corollary 3 are verified in Lean 4 with Mathlib, both v4.35.0. The dimensions in Theorem 1 and Remark 4 are proved here on paper only. The Lie algebra `GraphLie K G`, its exterior algebra and the differential are defined in the file `GraphLie.lean`, which does not depend on the rest of the project. It contains proofs that `GraphLie K G` is a Lie algebra, that the bracket is the one described in Section 1, and that the differential satisfies the usual formula
+Theorems 1, 2 and 13, Corollary 3 and the fact that the stars in Remark 4 are not granular are verified in Lean 4 with Mathlib, both v4.35.0. The Lie algebra `GraphLie K G`, its exterior algebra and the differential are defined in the file `GraphLie.lean`, which does not depend on the rest of the project. It contains proofs that `GraphLie K G` is a Lie algebra, that the bracket is the one described in Section 1, and that the differential satisfies the usual formula
 $ d (m_1 and dots.c and m_r) = sum_(i < j) (-1)^(i+j-1) [m_i, m_j] and m_1 and dots.c hat(m)_i dots.c hat(m)_j dots.c and m_r. $
-The property `IsGranular K G` is stated in these terms. The main statements are:
+The property `IsGranular K G` is stated in these terms, and `TotalHomology d` is the kernel of $d$ modulo its image. The main statements are:
 
 #block(fill: luma(246), inset: 9pt, radius: 3pt, width: 100%)[
   #set text(size: 8.6pt)
@@ -187,10 +215,17 @@ theorem isGranular_forest_iff [CharZero K] (hG : G.IsAcyclic) : IsGranular K G �
 theorem isGranular_tree_iff [CharZero K] (hG : G.IsTree) : IsGranular K G ↔
     (∀ u v, 3 ≤ G.degree u → 3 ≤ G.degree v → u = v) ∨
     ∃ u v, u ≠ v ∧ G.dist u v = 2 ∧ ∀ w, 3 ≤ G.degree w ↔ w = u ∨ w = v
+
+theorem cycleGraph_total (n : ℕ) :
+    3 * (finrank K (TotalHomology (GraphLie.d (K := K) (G := cycleGraph (n + 3)))) : ℤ)
+      + 4 * (-1) ^ (n + 3) = 3 * 2 ^ (n + 3) * lucas (n + 3) + 2 ^ (n + 3)
+
+theorem not_isGranular_star [Fintype V] {p : ℕ} [CharP K p] (r : V)
+    (h : Fintype.card V = 2 * p) : ¬ IsGranular K (starGraph r)
 ```
 ]
 
-The formal proof follows the steps above. Instead of the representation theory of $frak(s l)_2$ it splits off the strings of Section 5 one leaf at a time.
+The formal proof follows the steps above. Instead of the representation theory of $frak(s l)_2$ it splits off the strings of Section 5 one leaf at a time. In Theorem 13 the sum of the numbers $|chi (mu)|$ is computed by a recursion for sums over traces instead of generating functions. For Remark 4 it uses that the Euler characteristic of the piece is zero, so that a granular star would have no homology in this weight.
 
 #align(center, table(columns: 2, align: (left, left), stroke: none, inset: (x: 9pt, y: 3.6pt),
   table.hline(stroke: 0.7pt),
@@ -200,20 +235,22 @@ The formal proof follows the steps above. Instead of the representation theory o
   [Lemma 5], [`Cx.gcx_restrict` (weight 0)],
   [Lemmas 6 and 7], [`PathRules.lean`, `Cycle.lean`],
   [Lemma 8], [`Cx.gran_leg`],
-  [Theorem 1], [`isGranular_cycleGraph`, `cycleGraph_degree`],
+  [Theorem 1], [`isGranular_cycleGraph`, `cycleGraph_degree`, `cycleGraph_finrank`],
   [Strings, Lemmas 10 and 11], [`Cx.exact_cones`, `Cx.star_at`, `Cx.hang_at_low`, `_mid`, `_high`],
   [Proposition 12], [`Cx.gran_double`],
   [Theorem 2, sufficiency], [`Cx.gran_forest`],
   [Theorem 2, necessity, every field], [`Cx.close_of_gran`],
   [Theorem 2, Corollary 3], [`isGranular_forest_iff`, `isGranular_tree_iff`],
+  [Remark 4], [`not_isGranular_star`],
+  [Theorem 13], [`cycleGraph_total`, `GB.total`, `Poly.cycle_poly`, `cnt_eq`],
   table.hline(stroke: 0.7pt)))
 
 = Remarks
 
 + Lemma 8 is a version of Lemma 3.3 of @hmp, which attaches a leaf to a leaf.
 + The complexes of Section 4 with all weights 1 are chain complexes of matching complexes. The period three in Lemma 7 is the one known for independence complexes of paths and cycles @kozlov and for subdivisions of edges @csorba. The homology of the free two-step nilpotent Lie algebra, which belongs to the complete graph, was determined in @sigg.
-+ On 24 December 2026 we searched arXiv, Zenodo, GitHub and the web for earlier answers to the two questions and found none. We may have missed some.
-+ The mathematics and the code were developed with AI assistance.
++ On 24 December 2026 we searched arXiv, Zenodo, GitHub and the web for earlier answers to the two questions and for a formula as in Theorem 13, and found none. We may have missed some.
++ The mathematics and the code were developed with AI assistance. The formula in Theorem 13 was first suggested by GPT Astra.
 
 #set text(size: 9.6pt)
 #bibliography("refs.yml", title: "References", style: "ieee")

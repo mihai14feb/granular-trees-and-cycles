@@ -1,0 +1,7 @@
+n = 3: total dimension 36, confirmed by Euler characteristics, OEIS A360572, exact ranks
+n = 4: total dimension 116, confirmed by Euler characteristics, OEIS A360572, exact ranks
+n = 5: total dimension 364, confirmed by Euler characteristics, OEIS A360572, exact ranks
+n = 6: total dimension 1172, confirmed by Euler characteristics, OEIS A360572, exact ranks
+n = 7: total dimension 3756, confirmed by Euler characteristics, OEIS A360572
+n = 8: total dimension 12116, confirmed by Euler characteristics, OEIS A360572
+n = 9: total dimension 39084, confirmed by Euler characteristics
