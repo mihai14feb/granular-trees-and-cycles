@@ -1,4 +1,4 @@
-#set document(title: "Granularity of trees and cycles in the homology of graph Lie algebras", author: "Constantin Mihai-Valentin")
+#set document(title: "Granular trees and cycles: Lie algebra homology and exact ground-state degeneracy of the periodic Nicolai model", author: "Constantin Mihai-Valentin", keywords: ("Lie algebra homology", "supersymmetric lattice models", "Nicolai model", "ground-state degeneracy", "transfer matrices", "formal verification in Lean 4"))
 #set page(paper: "a4", margin: (x: 2.3cm, y: 1.9cm), numbering: "1")
 #set text(font: "New Computer Modern", size: 10.5pt, lang: "en")
 #set par(justify: true, leading: 0.62em)
@@ -14,7 +14,7 @@
 #let shift(k) = $[#k]$
 
 #align(center)[
-  #text(size: 15.5pt, weight: "bold")[Granularity of trees and cycles \ in the homology of graph Lie algebras]
+  #text(size: 15.5pt, weight: "bold")[Granular trees and cycles: Lie algebra homology \ and exact ground-state degeneracy \ of the periodic Nicolai model]
   #v(0.3em)
   On Problem 6.1 and Conjecture 6.3 of Hanlon, Moon and Park, arXiv:2612.37901
   #v(0.3em)
@@ -26,6 +26,8 @@
 #block(inset: (x: 1.1cm))[
   #set text(size: 9.8pt)
   *Abstract.* The two-step nilpotent Lie algebra of a graph has a basis consisting of the vertices and the edges, and the bracket of two adjacent vertices is the edge between them. Its homology splits into pieces indexed by weights. A graph is called granular if every piece lives in a single degree. Hanlon, Moon and Park conjectured that cycles are granular and asked which trees and forests are granular. We prove the conjecture over every field. Over a field of characteristic zero we show that a forest is granular if and only if any two vertices of degree at least three in the same component are at distance two. We also determine the total dimension of the homology for cycles; it is $2^n L_n + (2^n - 4 (-1)^n) \/ 3$, where $L_n$ is the $n$-th Lucas number, and we give a closed formula for the dimension in every degree. As an application to supersymmetric lattice models, this determines the ground-state degeneracy of the periodic Nicolai model on $2 n$ sites, $n >= 3$, exactly and in every sector of fixed fermion number. These results are verified in Lean 4.
+
+  *Keywords.* Lie algebra homology, supersymmetric lattice models, Nicolai model, ground-state degeneracy, transfer matrices, formal verification in Lean 4.
 ]
 
 = The question and the results

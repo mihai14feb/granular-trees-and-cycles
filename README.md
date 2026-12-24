@@ -5,7 +5,8 @@ the edge between them. Its homology splits into pieces indexed by weights, and a
 single degree. P. Hanlon, A. Moon and G. Park ([arXiv:2612.37901](https://arxiv.org/abs/2612.37901)) conjecture that cycles are
 granular (Conjecture 6.3) and ask which trees and forests are granular (Problem 6.1). This repository answers both questions.
 
-**Paper:** [paper/granular-trees-and-cycles.pdf](paper/granular-trees-and-cycles.pdf) (10 pages).
+**Paper:** [Granular trees and cycles: Lie algebra homology and exact ground-state degeneracy of the periodic Nicolai
+model](paper/granular-trees-and-cycles.pdf) (10 pages).
 **Lean:** [Main.lean](lean/Granular/Main.lean), [CycleHomology.lean](lean/Granular/CycleHomology.lean),
 [Poincare.lean](lean/Granular/Poincare.lean), [Nicolai.lean](lean/Granular/Nicolai.lean),
 [StarChar.lean](lean/Granular/StarChar.lean).
