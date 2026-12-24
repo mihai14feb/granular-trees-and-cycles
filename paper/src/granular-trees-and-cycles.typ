@@ -278,7 +278,7 @@ These conditions do not depend on $a$, which proves the claim. If $G_a$ is granu
 
 A shortest cycle of $G$ is an induced subgraph. If it has at most 12 vertices, $G$ contains one of the graphs $C_3, ..., C_12$. Otherwise $G$ contains an induced path with 12 vertices. We suppose that $G$ is not one of the 39 graphs, and we exclude one graph after the other as an induced subgraph of $G$, in a list $H_1, ..., H_231$ that contains $C_3, ..., C_12$ and this path. Let $H$ be a graph in the list. If $H$ is not reduced, it has a leaf next to a vertex of degree two, or an arc with four inner vertices. As $G$ is reduced, one of these two or four vertices has a neighbour $x$ in $G$ outside of $H$. If $H$ is reduced, it is one of the 39 graphs. Then $G != H$, and since $G$ is connected, there is a vertex $x$ outside of $H$ with a neighbour in $H$. In both cases we go through all possible sets of neighbours of $x$ in $H$. For each of them, the graph induced on $H$ and $x$ contains a forbidden graph or a graph that is earlier in the list. The list is arranged as 231 decision trees, one for each $H$. So none of the graphs in the list is an induced subgraph of $G$, a contradiction. #h(1fr) $square$
 
-*Independent checks.* All these computations are verified in Lean (Section 10). They were also done by other programs, before the formalization. The integral homology of all pieces with basic weights was computed for the 37 graphs in the figure other than $C_3$ and $C_4$ with Smith normal forms, and the dimensions for all weights were computed modulo two primes. The completeness of the list was also checked with another finite case distinction, by induction on the number of vertices. A direct search, which does not use Proposition 17, found that there are $2, 6, 13, 25, 40, 62, 94, 137, 199$ connected granular graphs with $3, ..., 11$ vertices, counting trees. These are exactly the graphs in Theorem 16.
+*Independent checks.* All these computations, and the fact that the items 2 to 11 describe the graphs that arise from the 39 graphs, are verified in Lean (Section 10). The computations were also done by other programs, before the formalization. The integral homology of all pieces with basic weights was computed for the 37 graphs in the figure other than $C_3$ and $C_4$ with Smith normal forms, and the dimensions for all weights were computed modulo two primes. The completeness of the list was also checked with another finite case distinction, by induction on the number of vertices. A direct search, which does not use Proposition 17, found that there are $2, 6, 13, 25, 40, 62, 94, 137, 199$ connected granular graphs with $3, ..., 11$ vertices, counting trees. These are exactly the graphs in Theorem 16.
 
 #stmt("Remark 18 (other characteristics)")[Proposition 17 and the last part of the proof hold over every field, since the dimension of the homology in positive characteristic is at least the one in characteristic zero. So over every field a connected granular graph with a cycle arises from one of the 39 graphs. Conversely, by the integral homology that we computed, all of them remain granular in characteristic $p >= 5$. In characteristic 3 the cycles and 17 of the 37 other graphs remain, and in characteristic 2 the cycles and 11 of them. This remark is not verified in Lean.]
 
@@ -301,10 +301,9 @@ theorem isGranular_tree_iff [CharZero K] (hG : G.IsTree) : IsGranular K G ↔
     (∀ u v, 3 ≤ G.degree u → 3 ≤ G.degree v → u = v) ∨
     ∃ u v, u ≠ v ∧ G.dist u v = 2 ∧ ∀ w, 3 ≤ G.degree w ↔ w = u ∨ w = v
 
-theorem isGranular_iff_classification [CharZero K] : IsGranular K G ↔ ∀ c : G.ConnectedComponent,
+theorem isGranular_iff_listed [CharZero K] : IsGranular K G ↔ ∀ c : G.ConnectedComponent,
     (c.toSimpleGraph.IsAcyclic ∧ ∀ u v : c, u ≠ v → 3 ≤ c.toSimpleGraph.degree u →
-      3 ≤ c.toSimpleGraph.degree v → c.toSimpleGraph.dist u v = 2) ∨
-    ¬ c.toSimpleGraph.IsAcyclic ∧ Good c.toSimpleGraph
+      3 ≤ c.toSimpleGraph.degree v → c.toSimpleGraph.dist u v = 2) ∨ Listed c.toSimpleGraph
 
 theorem cycleGraph_total (n : ℕ) :
     3 * (finrank K (TotalHomology (GraphLie.d (K := K) (G := cycleGraph (n + 3)))) : ℤ)
@@ -323,7 +322,24 @@ theorem not_isGranular_star [Fintype V] {p : ℕ} [CharP K p] (r : V)
 
 The formal proof follows the steps above. Instead of the representation theory of $frak(s l)_2$ it splits off the strings of Section 5 one leaf at a time. In Theorem 13 the sum of the numbers $|chi (mu)|$ is computed by a recursion for sums over traces instead of generating functions. Theorem 14 is proved as in Section 8, but the dimension of the homology for a weight with an entry $0$ or $3$ is taken from the Euler characteristic. For Remark 4 it uses that the Euler characteristic of the piece is zero, so that a granular star would have no homology in this weight.
 
-In the statement of Theorem 16, `Good` is the class of graphs that are reduced to one of the 39 graphs by the two operations of Section 9 (we omit some implicit arguments):
+In the statement of Theorem 16, `Listed` is an inductive predicate with one constructor for each graph or family of graphs in the items 2 to 11. We show four of the fifteen constructors:
+
+#block(fill: luma(246), inset: 9pt, radius: 3pt, width: 100%, breakable: false)[
+  #set text(size: 8.6pt)
+  #set par(justify: false)
+```lean
+inductive Listed (G : SimpleGraph V) : Prop
+  | item2 (m a b c : ℕ) (f : G ≃g legs (cycleGraph (m + 3)) ![(0, a), (0, b), (0, c)])
+  | item3 (m a b : ℕ) (f : G ≃g legs (cycleGraph (m + 4)) ![(0, a + 1), (2, b + 1)])
+  | item7 (m : ℕ) (f : G ≃g cycleTri m)
+  | item11b (a : ℕ) (f : G ≃g legs fan ![(none, a)])
+  ...
+```
+]
+
+Here `legs C L` is the graph $C$ with a leg of length $ell$ at the vertex $v$ for each entry $(v, ell)$ of the list $L$, where a leg of length $0$ is no leg, and `cycleTri m` is the cycle $C_(m+3)$ with a triangle on one edge. These definitions are in the file `Listed.lean`, which does not depend on the rest of the project either.
+
+The proof uses another predicate, the class `Good` of the graphs that are reduced to one of the 39 graphs by the two operations of Section 9 (we omit some implicit arguments):
 
 #block(fill: luma(246), inset: 9pt, radius: 3pt, width: 100%, breakable: false)[
   #set text(size: 8.6pt)
@@ -336,7 +352,9 @@ inductive Good : ∀ {V : Type v}, SimpleGraph V → Prop
 ```
 ]
 
-Here `LegEnd G x z w` says that $x$ is a leaf next to the vertex $z$ of degree two, and `Run` describes an arc with four inner vertices. The list `baseGraphs` contains the 39 graphs, coded by their adjacency matrices. That the graphs in @fig are the ones in this list, and that the wording of the items 2 to 11 describes the same graphs, is not formalized; both were checked by a program, the latter for all graphs with at most 12 vertices. The certificates and the decision trees were found by Python programs. Lean does not trust these programs: it checks every certificate and every decision tree in its kernel, and `native_decide` is not used.
+`LegEnd G x z w` says that $x$ is a leaf next to the vertex $z$ of degree two, and `Run` describes an arc with four inner vertices. The list `baseGraphs` contains the 39 graphs, coded by their adjacency matrices. The theorem `listed_iff_good` says that `Listed` and `Good` are the same. For its proof the graphs in the list are described by a small graph with legs and arcs of any length. The two operations shorten one leg or arc, so that only 130 graphs with short legs and arcs have to be compared with the 39 graphs. Conversely, if an operation leads from $G$ to a graph in the list, then the removed vertex was on a leg or an arc of $G$, and $G$ is in the list as well. The picture in @fig is not part of the formalization. A program checked that it shows the graphs in `baseGraphs`.
+
+The certificates and the decision trees were found by Python programs. Lean does not trust these programs: it checks every certificate and every decision tree in its kernel, and `native_decide` is not used.
 
 For Corollary 15 the file `Fermions.lean`, which is also independent of the rest, defines the state space `Fock s` of fermions on $s$ sites with the orthonormal basis of the sets of occupied sites, the annihilation operators `c j` with the usual signs, their adjoints, and from these the operators $Q$ and $H$ (`supercharge m`, `hamiltonian m`) on $2 m$ sites. It contains proofs of the canonical anticommutation relations and of the fact that `sector k`, the space of the states with exactly $k$ fermions, is an eigenspace of the number operator.
 
@@ -358,7 +376,8 @@ For Corollary 15 the file `Fermions.lean`, which is also independent of the rest
   [Theorem 13], [`cycleGraph_total`, `GB.total`, `Poly.cycle_poly`, `cnt_eq`],
   [Theorem 14], [`cycleGraph_poincare`, `finrank_weight`, `sum_weights`],
   [Corollary 15], [`nicolai_sector`, `nicolai_total`],
-  [Theorem 16], [`isGranular_iff_classification`, `isGranular_connected_iff`],
+  [Theorem 16], [`isGranular_iff_listed`, `isGranular_iff_classification`],
+  [Items 2 to 11 and the 39 graphs], [`Listed`, `listed_iff_good`],
   [Proposition 17, every field], [`LegEnd.gr_iff`, `Run.gr_iff`],
   [Disjoint unions, every field], [`isGranular_iff_components`],
   [The 39 graphs are granular], [`base_gran`],
@@ -374,5 +393,5 @@ For Corollary 15 the file `Fermions.lean`, which is also independent of the rest
 + On 24 December 2026 we searched arXiv, Zenodo, GitHub, the web and the literature on the Nicolai model for earlier answers to the questions of @hmp and for formulas as in Theorems 13 and 14, and found none. We may have missed some.
 + The mathematics and the code were developed with AI assistance. The formula in Theorem 13 and the relation to the Nicolai model were first suggested by GPT Astra, which also asked for the refinement by degree.
 
-#set text(size: 9.6pt)
+#set text(size: 9.2pt)
 #bibliography("refs.yml", title: "References", style: "ieee")

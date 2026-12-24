@@ -37,6 +37,7 @@ python gen_table.py <outdir>        # Basis.lean
 python gen_bad.py                   # weights that show that the forbidden graphs are not granular
 python gen_bad2.py find             # the weights that are still missing; repeat until there are 86
 python gen_bad2.py write <outdir>   # Forbidden.lean, Forbidden1.lean, ..., Forbidden3.lean
+python gen_list.py <outdir>         # ListData.lean, the items 2 to 11 of Theorem 16 and isomorphisms with the 39 graphs
 ```
 
 The certificates in the repository were improved with random choices, so a new run gives other files of the same kind.

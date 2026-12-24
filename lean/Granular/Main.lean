@@ -3,6 +3,7 @@ import Granular.Classification
 import Granular.Classify
 import Granular.Components
 import Granular.CycleGraph
+import Granular.ListedGood
 
 /-!
 # Main results
@@ -72,5 +73,26 @@ theorem isGranular_iff_classification [CharZero K] : IsGranular K G ↔ ∀ c : 
     exact ⟨fun H u v huv hu hv => H u v huv hu hv (hc.preconnected u v), fun H u v huv hu hv _ => H u v huv hu hv⟩
   · rw [isGranular_connected_iff K _ hc h]
     simp [h]
+
+omit [G.LocallyFinite] in
+/-- **The explicit list for connected graphs with a cycle.** Over a field of characteristic zero, a connected graph with a cycle is
+granular if and only if it is one of the graphs in the items 2 to 11 of Theorem 16, see `Listed`. -/
+theorem isGranular_connected_iff_listed [CharZero K] (hG : G.Connected) (hc : ¬ G.IsAcyclic) : IsGranular K G ↔ Listed G :=
+  (isGranular_connected_iff K G hG hc).trans listed_iff_good.symm
+
+omit [G.LocallyFinite] in
+open Classical in
+/-- **Theorem 16.** Over a field of characteristic zero, a graph is granular if and only if each connected component is either a tree
+in which any two vertices of degree at least three are at distance two, or one of the graphs in the items 2 to 11, see `Listed`. -/
+theorem isGranular_iff_listed [CharZero K] : IsGranular K G ↔ ∀ c : G.ConnectedComponent,
+    (c.toSimpleGraph.IsAcyclic ∧ ∀ u v : c, u ≠ v → 3 ≤ c.toSimpleGraph.degree u → 3 ≤ c.toSimpleGraph.degree v →
+      c.toSimpleGraph.dist u v = 2) ∨ Listed c.toSimpleGraph := by
+  constructor
+  · exact fun H c => ((isGranular_iff_classification K G).1 H c).imp id fun h => listed_iff_good.2 h.2
+  · rw [isGranular_iff_components]
+    intro H c
+    rcases H c with ⟨hc, h⟩ | h
+    · exact (isGranular_forest_iff K _ hc).2 fun u v huv hu hv _ => h u v huv hu hv
+    · exact isGranular_iff.2 (listed_iff_good.1 h).gran
 
 end Granular

@@ -39,6 +39,18 @@ The build fails if one of the main theorems uses anything besides the three stan
 #guard_msgs in
 #print axioms Granular.isGranular_iff_classification
 
+/-- info: 'Granular.listed_iff_good' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Granular.listed_iff_good
+
+/-- info: 'Granular.isGranular_connected_iff_listed' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Granular.isGranular_connected_iff_listed
+
+/-- info: 'Granular.isGranular_iff_listed' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Granular.isGranular_iff_listed
+
 /-- info: 'Granular.GraphLie.d_formula' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms Granular.GraphLie.d_formula

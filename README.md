@@ -8,7 +8,8 @@ proves the conjecture over every field and answers both questions over fields of
 
 **Paper:** [Granular trees and cycles: Lie algebra homology and exact ground-state degeneracy of the periodic Nicolai
 model](paper/granular-trees-and-cycles.pdf) (13 pages).
-**Lean:** [Main.lean](lean/Granular/Main.lean), [Classify.lean](lean/Granular/Classify.lean), [CycleHomology.lean](lean/Granular/CycleHomology.lean),
+**Lean:** [Main.lean](lean/Granular/Main.lean), [Listed.lean](lean/Granular/Listed.lean),
+[Classify.lean](lean/Granular/Classify.lean), [CycleHomology.lean](lean/Granular/CycleHomology.lean),
 [Poincare.lean](lean/Granular/Poincare.lean), [Nicolai.lean](lean/Granular/Nicolai.lean),
 [StarChar.lean](lean/Granular/StarChar.lean).
 
@@ -46,8 +47,10 @@ model](paper/granular-trees-and-cycles.pdf) (13 pages).
 | Number of ground states of the periodic Nicolai model | Corollary 15 | `nicolai_total` |
 | Classification of forests, characteristic zero | Theorem 2 | `isGranular_forest_iff` |
 | Classification of trees, characteristic zero | Corollary 3 | `isGranular_tree_iff` |
-| Classification of all graphs, characteristic zero | Theorem 16 | `isGranular_iff_classification` |
-| Connected graphs with a cycle, characteristic zero | Theorem 16 | `isGranular_connected_iff` |
+| Classification of all graphs, characteristic zero | Theorem 16 | `isGranular_iff_listed` |
+| Connected graphs with a cycle, characteristic zero | Theorem 16 | `isGranular_connected_iff_listed` |
+| The same with the 39 graphs instead of the list | Section 9 | `isGranular_iff_classification`, `isGranular_connected_iff` |
+| The list and the 39 graphs describe the same graphs | Section 9 | `listed_iff_good` |
 | A graph is granular if and only if its components are, every field | Section 9 | `isGranular_iff_components` |
 | Lengthening legs and long arcs does not matter, every field | Proposition 17 | `LegEnd.gr_iff`, `Run.gr_iff` |
 | Necessity of the condition for forests, every field | Section 6 | `Cx.close_of_gran` |
@@ -79,13 +82,15 @@ the homology as a quotient space (`HomologyAt` and `TotalHomology`, at the begin
 [lean/Granular/Fermions.lean](lean/Granular/Fermions.lean) contains the definitions for the Nicolai model and does not depend on the
 rest either: the fermion operators, the canonical anticommutation relations, the supercharge and the Hamiltonian.
 
-In the classification of all graphs, Lean describes the granular connected graphs with a cycle by the inductive predicate `Good` in
+In the classification of all graphs, the granular connected graphs with a cycle are given by the inductive predicate `Listed` in
+[Listed.lean](lean/Granular/Listed.lean), which has the items 2 to 11 of Theorem 16 as its constructors. This file contains only
+definitions and does not depend on the rest either. The proof uses the predicate `Good` in
 [Classify.lean](lean/Granular/Classify.lean): the graphs that lead to one of the 39 graphs in `baseGraphs` if legs of length at least
-two and arcs with at least four inner vertices are shortened step by step. The explicit list in Theorem 16 is this statement in
-words. That step is not formalized; a program compared the two descriptions for all graphs with at most 12 vertices. The proof uses
-certificates that were found by Python programs (`Basis1.lean` to `Basis8.lean`, `Forbidden1.lean` to `Forbidden3.lean` and
-`SearchData.lean`). The Lean kernel checks all of them; `native_decide` is not used. These files take most of the time of
-the build, which is roughly half an hour on four cores.
+two and arcs with at least four inner vertices are shortened step by step. `listed_iff_good` says that both predicates agree. The
+picture of the 39 graphs is not part of the formalization; a program compared it with `baseGraphs`. The proof uses certificates that
+were found by Python programs (`Basis1.lean` to `Basis8.lean`, `Forbidden1.lean` to `Forbidden3.lean`, `SearchData.lean` and
+`ListData.lean`). The Lean kernel checks all of them; `native_decide` is not used. These files take most of the time of the build,
+which is roughly half an hour on four cores.
 
 To check everything, run in `lean/`:
 
