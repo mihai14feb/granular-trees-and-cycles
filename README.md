@@ -22,6 +22,9 @@ granular (Conjecture 6.3) and ask which trees and forests are granular (Problem 
 - **Homology of cycles in each degree.** Over every field and for n ≥ 3 the polynomial Σₖ dim Hₖ zᵏ of the cycle with n vertices is
   Sₙ(z) + Σₖ₌₀ⁿ C(n, k) c(n + k), where S₀ = 2, S₁ = 1 + z², Sₙ = (1 + z²) Sₙ₋₁ + z(1 + z)² Sₙ₋₂, and c(N) = ±z^(N − ⌊(N+1)/3⌋) with
   the minus sign exactly if 3 divides N. For n = 3 this gives 1, 3, 8, 12, 8, 3, 1.
+- **Ground states of the periodic Nicolai model.** The same polynomial gives the exact ground-state degeneracy of this supersymmetric
+  model of lattice fermions on 2n sites, n ≥ 3, in every sector of fixed fermion number: the coefficient of zᶠ is the number of
+  linearly independent zero-energy states with f fermions. The total number is the one given above.
 - **Positive characteristic.** In characteristic p the star with 2p − 1 leaves is not granular, so the classification of trees
   needs an assumption on the characteristic.
 
