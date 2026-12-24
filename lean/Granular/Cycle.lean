@@ -258,11 +258,11 @@ theorem arc_at (n : ℕ) : ∀ (ps : List V) (μ : V → ℤ), ps.length = n →
         omega
 
 /-- A vertex of degree two whose weight is not `1` or `2` can be deleted. -/
-theorem inner1_conc {R : Cx K V} {b : V} (hp : R.Free p) (hap : a ≠ p) (hbp : b ≠ p) (H : R.Gran) (h1 : μ p ≠ 1)
-    (h2 : μ p ≠ 2) : (inner1 R a p b).Conc μ := by
-  obtain ⟨κ, h⟩ := H μ
-  obtain ⟨κ', h'⟩ := H (μ - Pi.single a 1 - Pi.single p 1 - Pi.single p 1 - Pi.single b 1 - Pi.single p 1)
-  refine ⟨if μ p = 0 then κ else κ' + 3, fun k hk => ?_⟩
+theorem inner1_at {R : Cx K V} {b : V} {κ κ' : ℤ} (hp : R.Free p) (hap : a ≠ p) (hbp : b ≠ p) (h1 : μ p ≠ 1) (h2 : μ p ≠ 2)
+    (h : μ p = 0 → R.At μ κ)
+    (h' : μ p ≠ 0 → R.At (μ - Pi.single a 1 - Pi.single p 1 - Pi.single p 1 - Pi.single b 1 - Pi.single p 1) κ') :
+    (inner1 R a p b).At μ (if μ p = 0 then κ else κ' + 3) := by
+  intro k hk
   rintro ⟨⟨⟨a0, a1⟩, a2, a3⟩, ⟨b0, b1⟩, b2, b3⟩ hz dz
   obtain ⟨⟨⟨ma0, ma1⟩, ma2, ma3⟩, ⟨mb0, mb1⟩, mb2, mb3⟩ := hz
   have z0 : ∀ {j : ℤ} {ν : V → ℤ} {l : ℤ} {m : R.M}, m ∈ R.W ν l → ν p = μ p - j → μ p ≠ j → m = 0 :=
@@ -277,17 +277,23 @@ theorem inner1_conc {R : Cx K V} {b : V} (hp : R.Free p) (hap : a ≠ p) (hbp : 
   · obtain rfl := z0 (j := 3) mb3 (by simp [hap.symm, hbp.symm]; ring) (by omega)
     rw [ite_eq_left h0] at hk
     simp [hap, hbp, hp.ann0] at dz
-    obtain ⟨y, hy, dy⟩ := h k hk a0 ma0 dz
+    obtain ⟨y, hy, dy⟩ := h h0 k hk a0 ma0 dz
     refine ⟨(((y, 0), (0, 0)), ((0, 0), (0, 0))), ?_, by simp [dy, hap, hbp, hp.ann0]⟩
     simp only [Submodule.mem_prod, Submodule.zero_mem, and_true]
     exact hy
   · obtain rfl := z0 (j := 0) ma0 (by simp) h0
     rw [ite_eq_right h0] at hk
     simp [hap, hbp, hp.ann0] at dz
-    obtain ⟨y, hy, dy⟩ := h' (k - 3) (by omega) b3 (mem_congr mb3 rfl (by ring)) dz
+    obtain ⟨y, hy, dy⟩ := h' h0 (k - 3) (by omega) b3 (mem_congr mb3 rfl (by ring)) dz
     refine ⟨(((0, 0), (0, 0)), ((0, 0), (0, -y))), ?_, by simp [dy, hap, hbp, hp.ann0]⟩
     simp only [Submodule.mem_prod, Submodule.zero_mem, and_true, true_and]
     exact Submodule.neg_mem _ (mem_congr hy rfl (by ring))
+
+theorem inner1_conc {R : Cx K V} {b : V} (hp : R.Free p) (hap : a ≠ p) (hbp : b ≠ p) (H : R.Gran) (h1 : μ p ≠ 1)
+    (h2 : μ p ≠ 2) : (inner1 R a p b).Conc μ :=
+  let ⟨_, h⟩ := H μ
+  let ⟨_, h'⟩ := H (μ - Pi.single a 1 - Pi.single p 1 - Pi.single p 1 - Pi.single b 1 - Pi.single p 1)
+  ⟨_, inner1_at hp hap hbp h1 h2 (fun _ => h) fun _ => h'⟩
 
 /-- Paths are granular. -/
 theorem path_gran (n : ℕ) : ∀ (b : V) (ps : List V), ps.length = n → a ≠ b → a ∉ ps → (b :: ps).Nodup →

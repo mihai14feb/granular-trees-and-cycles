@@ -234,6 +234,63 @@ theorem total (hd : ∀ x, d (d x) = 0) (hW : ∀ μ k x, x ∈ W μ k → d x �
   by_contra hne
   exact hμ ((finsum_congr fun k => by_contra fun hk => hne ⟨(μ, k), hk, rfl⟩).trans finsum_zero)
 
+omit B in
+/-- The part of degree `k`, for all weights together. -/
+abbrev deg (W : A → ℤ → Submodule K M) (_ : Unit) (k : ℤ) : Submodule K M := ⨆ μ, W μ k
+
+/-- The same basis without the weights. -/
+noncomputable def forget : GB (deg W) where
+  ι := B.ι
+  b := B.b
+  w _ := ()
+  g := B.g
+  mem _ k x := by
+    have h : ⨆ μ, W μ k = Submodule.span K (B.b '' {j | B.g j = k}) := by
+      simp only [B.eq_span, ← Submodule.span_iUnion, ← Set.image_iUnion]
+      congr 2; ext j; simp
+    rw [deg, h, Basis.mem_span_image]
+    exact ⟨fun h j hj => ⟨rfl, h (by simpa using hj)⟩, fun h j hj => (h j (by simpa using hj)).2⟩
+
+/-- The dimension of the homology in degree `k` is the sum over all weights. -/
+theorem finrank_deg (hd : ∀ x, d (d x) = 0) (hW : ∀ μ k x, x ∈ W μ k → d x ∈ W μ (k - 1)) (k : ℤ) :
+    finrank K (HomologyAt d (deg W) () k) = ∑ᶠ μ, finrank K (HomologyAt d W μ k) := by
+  have := B.finite
+  have hd' : ∀ (u : Unit) k x, x ∈ deg W u k → d x ∈ deg W u (k - 1) := by
+    intro _ k x hx
+    induction hx using Submodule.iSup_induction' with
+    | mem μ x hx => exact Submodule.mem_iSup_of_mem μ (hW μ k x hx)
+    | zero => rw [map_zero]; exact Submodule.zero_mem _
+    | add x y _ _ hx hy => rw [map_add]; exact Submodule.add_mem _ hx hy
+  have fin : ∀ l : ℤ, {μ | W μ l ≠ ⊥}.Finite := fun l =>
+    (B.supp_finite.image Prod.fst).subset fun μ hμ => ⟨(μ, l), hμ, rfl⟩
+  have ind : ∀ l : ℤ, iSupIndep fun μ => W μ l := fun l =>
+    B.indep.comp (f := fun μ => (μ, l)) fun _ _ e => (Prod.ext_iff.1 e).1
+  have a1 : finrank K (deg W () k) = ∑ᶠ μ, finrank K (W μ k) :=
+    finrank_iSup (ind k) (fin k).toFinset fun μ hμ => by simpa using hμ
+  have a2 : ∀ l, finrank K ((deg W () l).map d) = ∑ᶠ μ, finrank K ((W μ l).map d) := by
+    intro l
+    rw [deg, Submodule.map_iSup]
+    refine finrank_iSup ((ind (l - 1)).mono fun μ => ?_) (fin l).toFinset fun μ hμ => ?_
+    · rintro _ ⟨x, hx, rfl⟩; exact hW _ _ _ hx
+    · have : W μ l = ⊥ := by simpa using hμ
+      rw [this, Submodule.map_bot]
+  have s : ∀ (f : A → ℕ) (l : ℤ), (∀ μ, W μ l = ⊥ → f μ = 0) → (Function.support f).Finite := fun f l hf =>
+    (fin l).subset fun μ hμ h => hμ (hf μ h)
+  have h := B.forget.betti_add hd hd' () k
+  rw [a1, a2, a2] at h
+  have e : ∑ᶠ μ, finrank K (W μ k) = ∑ᶠ μ, finrank K (HomologyAt d W μ k) + ∑ᶠ μ, finrank K ((W μ (k + 1)).map d) +
+      ∑ᶠ μ, finrank K ((W μ k).map d) := by
+    have z : ∀ μ, W μ k = ⊥ → finrank K (HomologyAt d W μ k) = 0 := fun μ hμ => by
+      have h1 := B.betti_add hd hW μ k
+      have h2 : finrank K (W μ k) = 0 := by rw [hμ, finrank_bot]
+      omega
+    have f1 := s _ k z
+    have f2 := s (fun μ => finrank K ((W μ (k + 1)).map d)) (k + 1) fun μ hμ => by simp [hμ]
+    have f3 := s (fun μ => finrank K ((W μ k).map d)) k fun μ hμ => by simp [hμ]
+    rw [← finsum_add_distrib f1 f2, ← finsum_add_distrib ((f1.union f2).subset (Function.support_add _ _)) f3]
+    exact finsum_congr fun μ => (B.betti_add hd hW μ k).symm
+  omega
+
 /-- A graded basis can be moved along an isomorphism. -/
 noncomputable def transfer {N : Type*} [AddCommGroup N] [Module K N] {W' : A → ℤ → Submodule K N} (e : M ≃ₗ[K] N)
     (h : ∀ μ k m, e m ∈ W' μ k ↔ m ∈ W μ k) : GB W' where

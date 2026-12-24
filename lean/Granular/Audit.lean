@@ -1,5 +1,7 @@
 import Granular.Main
 import Granular.CycleHomology
+import Granular.Poincare
+import Granular.Nicolai
 import Granular.StarChar
 
 /-!
@@ -44,3 +46,31 @@ The build fails if one of the main theorems uses anything besides the three stan
 /-- info: 'Granular.not_isGranular_star' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms Granular.not_isGranular_star
+
+/-- info: 'Granular.cycleGraph_poincare' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Granular.cycleGraph_poincare
+
+/-- info: 'Granular.finrank_weight' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Granular.finrank_weight
+
+/-- info: 'Granular.poincare_three' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Granular.poincare_three
+
+/-- info: 'Granular.nicolai_sector' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Granular.nicolai_sector
+
+/-- info: 'Granular.nicolai_total' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Granular.nicolai_total
+
+/-- info: 'Granular.Fermi.c_cd_anticomm' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Granular.Fermi.c_cd_anticomm
+
+/-- info: 'Granular.Fermi.mem_sector_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Granular.Fermi.mem_sector_iff

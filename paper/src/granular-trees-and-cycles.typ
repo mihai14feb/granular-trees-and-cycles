@@ -7,7 +7,7 @@
 #show heading: set text(size: 12pt)
 #show link: set text(fill: rgb("#1f4e8c"))
 #set math.equation(numbering: none)
-#let stmt(name, body) = block(above: 1.1em, below: 1.1em)[*#name.* #emph(body)]
+#let stmt(name, body) = block(width: 100%, above: 1.1em, below: 1.1em)[*#name.* #emph(body)]
 #let proof(body) = block(above: 0.8em, below: 1.1em)[_Proof._ #body #h(1fr) $square$]
 #let Ext = $Lambda$
 #let con = $iota$
@@ -25,7 +25,7 @@
 #v(0.6em)
 #block(inset: (x: 1.1cm))[
   #set text(size: 9.8pt)
-  *Abstract.* The two-step nilpotent Lie algebra of a graph has a basis consisting of the vertices and the edges, and the bracket of two adjacent vertices is the edge between them. Its homology splits into pieces indexed by weights. A graph is called granular if every piece lives in a single degree. Hanlon, Moon and Park conjectured that cycles are granular and asked which trees and forests are granular. We prove the conjecture over every field. Over a field of characteristic zero we show that a forest is granular if and only if any two vertices of degree at least three in the same component are at distance two. We also determine the total dimension of the homology for cycles; it is $2^n L_n + (2^n - 4 (-1)^n) \/ 3$, where $L_n$ is the $n$-th Lucas number. The theorems are verified in Lean 4.
+  *Abstract.* The two-step nilpotent Lie algebra of a graph has a basis consisting of the vertices and the edges, and the bracket of two adjacent vertices is the edge between them. Its homology splits into pieces indexed by weights. A graph is called granular if every piece lives in a single degree. Hanlon, Moon and Park conjectured that cycles are granular and asked which trees and forests are granular. We prove the conjecture over every field. Over a field of characteristic zero we show that a forest is granular if and only if any two vertices of degree at least three in the same component are at distance two. We also determine the total dimension of the homology for cycles; it is $2^n L_n + (2^n - 4 (-1)^n) \/ 3$, where $L_n$ is the $n$-th Lucas number, and we give a closed formula for the dimension in every degree. The theorems are verified in Lean 4.
 ]
 
 = The question and the results
@@ -36,7 +36,7 @@ where $con_v$ is the contraction with the coordinate of $x_v$. In words, $d$ rem
 
 A monomial is given by a set $S$ of vertices and a set $F$ of edges. Its _degree_ is $|S| + |F|$, and its _weight_ is the function $mu : V -> ZZ$ with $mu_v = [v in S] + deg_F (v)$. The differential preserves the weight, so $Ext(G)$ is the direct sum of complexes $Ext^mu (G)$. Following @hmp, $G$ is _granular_ if for every $mu$ the homology of $Ext^mu (G)$ is nonzero in at most one degree. Conjecture 6.3 of @hmp says that cycles are granular, and Problem 6.1 asks which trees, and by extension which forests, are granular.
 
-The following was known. Trees with at most one vertex of degree at least three, called spider graphs in @hmp, are granular (Theorem 3.2 there). A recursion for the Betti numbers of paths was proved by La, Schoutens and Shadrin @la, in the language of the Nicolai model (see Section 9); explicit formulas are in @aldi. The Betti numbers of stars, in characteristic zero, are in @aldi24. The authors of @hmp confirmed the conjecture for cycles with up to 8 vertices. They also observed that the third tree in the figure below is not granular, and found by computer a granular tree with two vertices of degree at least three.
+The following was known. Trees with at most one vertex of degree at least three, called spider graphs in @hmp, are granular (Theorem 3.2 there). A recursion for the Betti numbers of paths was proved by La, Schoutens and Shadrin @la, in the language of the Nicolai model (see Section 8); explicit formulas are in @aldi. The Betti numbers of stars, in characteristic zero, are in @aldi24. The authors of @hmp confirmed the conjecture for cycles with up to 8 vertices. They also observed that the third tree in the figure below is not granular, and found by computer a granular tree with two vertices of degree at least three.
 
 #stmt("Theorem 1")[Over every field, all cycles $C_n$, $n >= 3$, are granular. If $mu_v in {1, 2}$ for all $v$ and $N = sum_v mu_v$, then the homology of $Ext^mu (C_n)$ lies in the part spanned by the monomials with $floor((N+1) \/ 3)$ edges. Its dimension is $2$ if $3$ divides $N$, and $1$ otherwise.]
 
@@ -53,7 +53,7 @@ The necessity of the condition in Theorem 2 holds over every field. The other di
 
 #stmt("Remark 4")[If $K$ has characteristic $p > 0$, the star with $2p - 1$ leaves is not granular. Take weight $1$ at the leaves and $p$ at the centre $u$. Let $A_j$ be the span of the monomials in which $j$ of the $2p-1$ leaves are covered by their edge and the others by their own variable. The complex is $x_u A_(p-1) -> A_p$. Both spaces have dimension $binom(2p-1, p)$, and the sum of all monomials of $A_(p-1)$, with suitable signs, is mapped to $p$ times a sum, that is, to zero. So there is homology in two degrees. For $p = 2$ this is the star with three leaves.]
 
-The total dimension of the homology for cycles is given in Theorem 13.
+The total dimension of the homology for cycles is given in Theorem 13, and the dimension in each degree in Theorem 14.
 
 = Two tools
 
@@ -178,7 +178,7 @@ Let $L_0 = 2$, $L_1 = 1$ and $L_(n+1) = L_n + L_(n-1)$ be the Lucas numbers.
 #stmt("Theorem 13")[Over every field, the homology of $frak(g)(C_n)$, $n >= 3$, has the total dimension
 $ 2^n L_n + (2^n - 4 (-1)^n) / 3. $]
 
-For $n = 3, ..., 8$ the values are $36, 116, 364, 1172, 3756, 12116$. They agree with the sums of the Betti numbers listed in @oeis, and the first four appear in @katsura as degeneracies of the periodic Nicolai model (see Section 9). For the path with $n$ vertices the total dimension is $2^(n-1) F_(n+2)$, with Fibonacci numbers $F_n$, by @hmp and @aldi; it also follows from the recursion in @la.
+For $n = 3, ..., 8$ the values are $36, 116, 364, 1172, 3756, 12116$. They agree with the sums of the Betti numbers listed in @oeis, and the first four appear in @katsura as degeneracies of the periodic Nicolai model (see Section 8). For the path with $n$ vertices the total dimension is $2^(n-1) F_(n+2)$, with Fibonacci numbers $F_n$, by @hmp and @aldi; it also follows from the recursion in @la.
 
 #proof[By Theorem 1 the homology of $Ext^mu (C_n)$ lies in one degree, so its dimension is $|chi (mu)|$, where $chi (mu)$ is the Euler characteristic of $Ext^mu (C_n)$. Number the vertices by $i in ZZ \/ n$. Then
 $ sum_mu chi (mu) z^mu = product_i (1 - z_i) (1 - z_i z_(i+1)). $
@@ -197,13 +197,49 @@ The numerator is $(1 - 2 phi z)(1 - 2 psi z)$ with $phi, psi = (1 plus.minus sqr
 $ S_2 = 2^n L_n - 2^n - 2 (-1)^n, $
 and $S_1 + S_2$ is the number in the theorem.]
 
+= The homology of a cycle in each degree
+
+For a complex $X$ let $P(X)$ be the polynomial in $z$ whose coefficient of $z^k$ is the dimension of the homology of $X$ in degree $k$. For $N >= 0$ we put
+$ c(N) = cases(-z^(N - floor((N+1) \/ 3)) & "if" 3 "divides" N",", z^(N - floor((N+1) \/ 3)) & "otherwise.") $
+Let $S_0 = 2$, $S_1 = 1 + z^2$ and $S_n = (1 + z^2) S_(n-1) + z (1 + z)^2 S_(n-2)$.
+
+#stmt("Theorem 14")[Over every field and for every $n >= 3$,
+$ sum_k dim H_k (frak(g)(C_n)) z^k = S_n (z) + sum_(k=0)^n binom(n, k) c(n + k). $]
+
+For $n = 3$ this is $1 + 3 z + 8 z^2 + 12 z^3 + 8 z^4 + 3 z^5 + z^6$. For $n <= 8$ the coefficients are those listed in @oeis. The recursion for $S_n$ is the one that the polynomials of the paths satisfy; for paths it is in @la and, in this form, in @aldi (Lemma 5.3).
+
+#proof[We describe the homology for every weight by a product of four matrices, and then add up. Let
+$ T_0 = mat(1, 0, 0; 0, 0, 0; 1, 0, 0), quad T_1 = mat(0, 0, z; 1, 0, 0; 0, z, 0), quad T_2 = mat(0, z^2, 0; 0, 0, z; z, 0, 0), quad T_3 = mat(0, 0, 0; 0, z^2, 0; 0, z^2, 0), quad e = vec(1, 0, 1). $
+
+_Paths._ Let $mu_1, ..., mu_m in {0, 1, 2, 3}$ be weights at the vertices of a path. We look at three complexes: $X_0$ belongs to the path with the weights $mu$; for $X_1$ the weight of the first vertex is lowered by one; for $X_2$ a new leaf of weight 1 is attached to the first vertex. We claim that
+$ vec(P(X_0), P(X_1), z^(-1) P(X_2)) = T_(mu_1) dots.c T_(mu_m) e. $
+For $m = 0$ we read this as $e$, since a single vertex of weight 1 has $P = z$. For the induction step let $w = mu_1$. In $X_0$, the first vertex is absent if $w = 0$. If $w = 1$, it is a leaf of weight 1 at the rest of the path. If $w = 2$, it is present together with its edge, which lowers the next weight by one and gives a shift by two. If $w = 3$, there is nothing. These are the first rows of $T_0, ..., T_3$. For $X_1$ the same holds with $w - 1$ instead of $w$, which gives the second rows. In $X_2$, the first vertex is absent if $w = 0$, and all three generators at it and at the new leaf are present if $w = 3$. For $w = 1$ and $w = 2$ we use Lemma 8 and its proof: the state that remains has degree two, and the next weight is lowered by one if $w = 1$ and unchanged if $w = 2$. This gives the third rows. If $m = 1$, there is no next vertex, and the same formulas hold.
+
+_Cycles._ We claim that, for $mu in {0, 1, 2, 3}^n$,
+$ P(Ext^mu (C_n)) = tr (T_(mu_1) dots.c T_(mu_n)) + cases(c(N) & "if all" mu_i "are" 1 "or" 2", where" N = sum_i mu_i",", 0 & "otherwise.") $
+For all other $mu$ the left side is zero by Lemma 5. If all $mu_i$ are $1$ or $2$, the matrix product is $T_1^N$, since $T_2 = T_1^2$. As $T_1^3 = z^2$, its trace is $3 z^(2N \/ 3)$ if $3$ divides $N$, and $0$ otherwise. By Theorem 1, $P(Ext^mu (C_n))$ is $2 z^(2 N \/ 3)$ in the first case and $c(N)$ in the second, as claimed. In the other cases some $mu_i$ is $0$ or $3$. Since neither side changes under rotations, we may assume $i = 1$. Let $W = T_(mu_2) dots.c T_(mu_n)$. If $mu_1 = 0$, then Lemma 5 leaves the path with the weights $mu_2, ..., mu_n$, and $tr (T_0 W)$ is the first entry of $W e$. If $mu_1 = 3$, then Lemma 5 leaves the same path with the first and the last weight lowered by one, and a shift by three. Here $tr (T_3 W)$ is the second entry of $W e'$ with $e' = (0, z^2, z^2)^T$. It remains to note that $T_0 e' = 0$ and $T_w e' = z^3 T_(w-1) e$ for $w = 1, 2, 3$.
+
+_Summation._ Let $M = T_0 + T_1 + T_2 + T_3$. The sum of $tr (T_(mu_1) dots.c T_(mu_n))$ over all $mu$ is $tr (M^n)$. The characteristic polynomial of
+$ M = mat(1, z^2, z; 1, z^2, z; 1 + z, z + z^2, 0) quad "is" quad t^3 - (1 + z^2) t^2 - z (1 + z)^2 t, $
+so $tr (M^n) = S_n (z)$ for $n >= 1$. Finally, there are $binom(n, k)$ weights with $k$ entries $2$ and $n - k$ entries $1$, and for these $N = n + k$.]
+
+At $z = 1$ the recursion becomes $S_n = 2 S_(n-1) + 4 S_(n-2)$, so $S_n (1) = 2^n L_n$, and the sum becomes $(2^n - 4 (-1)^n) \/ 3$. So Theorem 14 contains Theorem 13, with a second proof.
+
+*Ground states of the periodic Nicolai model.* Let $c_1, ..., c_(2n)$ be fermionic annihilation operators, with indices modulo $2n$. The periodic Nicolai model @nicolai on $2n$ sites has the supercharge and the Hamiltonian
+$ Q = sum_(i=1)^n c_(2i-1) c_(2i)^dagger c_(2i+1), quad quad H = Q Q^dagger + Q^dagger Q. $
+
+#stmt("Corollary 15")[Let $n >= 3$. The number of linearly independent states with energy zero and exactly $f$ fermions in the periodic Nicolai model on $2n$ sites is the coefficient of $z^f$ in Theorem 14. The total number of such states is $2^n L_n + (2^n - 4 (-1)^n) \/ 3$.]
+#proof[We identify the state $c_(j_1)^dagger dots.c c_(j_f)^dagger |0⟩$ with the corresponding monomial in $Ext(C_n)$ over the complex numbers, where $c_(2i-1)^dagger$ stands for $x_i$ and $c_(2i)^dagger$ for the variable $y_i$ of the edge from $i$ to $i + 1$. Then $c_(2i-1)$ and $c_(2i+1)$ become the contractions $con_i$ and $con_(i+1)$, and $c_(2i)^dagger$ becomes the multiplication by $y_i$. So $Q = -sum_i y_i con_i con_(i+1)$, which is the differential $d$ up to the global sign. The number of fermions is the degree. Since $⟨psi, H psi⟩ = norm(Q^dagger psi)^2 + norm(Q psi)^2$, the kernel of $H$ is $ker Q inter ker Q^dagger$. This is the orthogonal complement of the image of $Q$ in $ker Q$, so it is isomorphic to the homology, in each degree.]
+
+The numbers $36, 116, 364, 1172$ of states for $6, 8, 10, 12$ sites are listed in @katsura. The open chain with $2n - 1$ sites belongs in the same way to the path with $n$ vertices; it was solved in @la.
+
 = Formal verification
 
-Theorems 1, 2 and 13, Corollary 3 and the fact that the stars in Remark 4 are not granular are verified in Lean 4 with Mathlib, both v4.35.0. The Lie algebra `GraphLie K G`, its exterior algebra and the differential are defined in the file `GraphLie.lean`, which does not depend on the rest of the project. It contains proofs that `GraphLie K G` is a Lie algebra, that the bracket is the one described in Section 1, and that the differential satisfies the usual formula
+Theorems 1, 2, 13 and 14, Corollaries 3 and 15 and the fact that the stars in Remark 4 are not granular are verified in Lean 4 with Mathlib, both v4.35.0. The Lie algebra `GraphLie K G`, its exterior algebra and the differential are defined in the file `GraphLie.lean`, which does not depend on the rest of the project. It contains proofs that `GraphLie K G` is a Lie algebra, that the bracket is the one described in Section 1, and that the differential satisfies the usual formula
 $ d (m_1 and dots.c and m_r) = sum_(i < j) (-1)^(i+j-1) [m_i, m_j] and m_1 and dots.c hat(m)_i dots.c hat(m)_j dots.c and m_r. $
-The property `IsGranular K G` is stated in these terms, and `TotalHomology d` is the kernel of $d$ modulo its image. The main statements are:
+The property `IsGranular K G` is stated in these terms, and `TotalHomology d` is the kernel of $d$ modulo its image. The space `DegreeHomology K G k` is the kernel of $d$ on the $k$-th exterior power modulo the image of the next one, and `poincare n` is the right side of Theorem 14. The main statements are:
 
-#block(fill: luma(246), inset: 9pt, radius: 3pt, width: 100%)[
+#block(fill: luma(246), inset: 9pt, radius: 3pt, width: 100%, breakable: false)[
   #set text(size: 8.6pt)
   #set par(justify: false)
 ```lean
@@ -220,12 +256,20 @@ theorem cycleGraph_total (n : ℕ) :
     3 * (finrank K (TotalHomology (GraphLie.d (K := K) (G := cycleGraph (n + 3)))) : ℤ)
       + 4 * (-1) ^ (n + 3) = 3 * 2 ^ (n + 3) * lucas (n + 3) + 2 ^ (n + 3)
 
+theorem cycleGraph_poincare (n k : ℕ) :
+    (finrank K (DegreeHomology K (cycleGraph (n + 3)) k) : ℤ) = (poincare (n + 3)).coeff k
+
+theorem nicolai_sector (n f : ℕ) : (finrank ℂ ↥(LinearMap.ker (hamiltonian (n + 3)) ⊓ sector f) : ℤ)
+    = (poincare (n + 3)).coeff f
+
 theorem not_isGranular_star [Fintype V] {p : ℕ} [CharP K p] (r : V)
     (h : Fintype.card V = 2 * p) : ¬ IsGranular K (starGraph r)
 ```
 ]
 
-The formal proof follows the steps above. Instead of the representation theory of $frak(s l)_2$ it splits off the strings of Section 5 one leaf at a time. In Theorem 13 the sum of the numbers $|chi (mu)|$ is computed by a recursion for sums over traces instead of generating functions. For Remark 4 it uses that the Euler characteristic of the piece is zero, so that a granular star would have no homology in this weight.
+The formal proof follows the steps above. Instead of the representation theory of $frak(s l)_2$ it splits off the strings of Section 5 one leaf at a time. In Theorem 13 the sum of the numbers $|chi (mu)|$ is computed by a recursion for sums over traces instead of generating functions. Theorem 14 is proved as in Section 8, but the dimension of the homology for a weight with an entry $0$ or $3$ is taken from the Euler characteristic. For Remark 4 it uses that the Euler characteristic of the piece is zero, so that a granular star would have no homology in this weight.
+
+For Corollary 15 the file `Fermions.lean`, which is also independent of the rest, defines the state space `Fock s` of fermions on $s$ sites with the orthonormal basis of the sets of occupied sites, the annihilation operators `c j` with the usual signs, their adjoints, and from these the operators $Q$ and $H$ (`supercharge m`, `hamiltonian m`) on $2 m$ sites. It contains proofs of the canonical anticommutation relations and of the fact that `sector k`, the space of the states with exactly $k$ fermions, is an eigenspace of the number operator.
 
 #align(center, table(columns: 2, align: (left, left), stroke: none, inset: (x: 9pt, y: 3.6pt),
   table.hline(stroke: 0.7pt),
@@ -243,15 +287,17 @@ The formal proof follows the steps above. Instead of the representation theory o
   [Theorem 2, Corollary 3], [`isGranular_forest_iff`, `isGranular_tree_iff`],
   [Remark 4], [`not_isGranular_star`],
   [Theorem 13], [`cycleGraph_total`, `GB.total`, `Poly.cycle_poly`, `cnt_eq`],
+  [Theorem 14], [`cycleGraph_poincare`, `finrank_weight`, `sum_weights`],
+  [Corollary 15], [`nicolai_sector`, `nicolai_total`],
   table.hline(stroke: 0.7pt)))
 
 = Remarks
 
 + Lemma 8 is a version of Lemma 3.3 of @hmp, which attaches a leaf to a leaf.
 + The complexes of Section 4 with all weights 1 are chain complexes of matching complexes. The period three in Lemma 7 is the one known for independence complexes of paths and cycles @kozlov and for subdivisions of edges @csorba. The homology of the free two-step nilpotent Lie algebra, which belongs to the complete graph, was determined in @sigg.
-+ Paths and cycles occur in physics. The supercharge of the Nicolai model @nicolai is $Q = sum_i c_(2i-1) c_(2i)^dagger c_(2i+1)$, where the $c_j$ are fermionic annihilation operators. If $x_i$ corresponds to $c_(2i-1)^dagger$ and $y_i$ to $c_(2i)^dagger$, then $Q$ is our differential $d$, up to signs that depend only on the orientation of the edges. The open chain with $2n - 1$ sites belongs to the path with $n$ vertices, and the periodic chain with $2n$ sites to the cycle $C_n$. Over the complex numbers the states of energy zero of $H = Q Q^dagger + Q^dagger Q$ correspond to the homology of $Q$. So Theorem 13 counts the ground states of the periodic Nicolai model, and Theorem 1 says that for fixed values of the $n$ conserved charges $mu_i$ they all have the same number of fermions. The numbers of ground states for up to 12 sites are listed in @katsura; the open chain was solved in @la. For the interpretation of the complex of any two-step nilpotent Lie algebra as supersymmetric quantum mechanics see @aldiqma.
-+ On 24 December 2026 we searched arXiv, Zenodo, GitHub, the web and the literature on the Nicolai model for earlier answers to the two questions and for a formula as in Theorem 13, and found none. We may have missed some.
-+ The mathematics and the code were developed with AI assistance. The formula in Theorem 13 and the relation to the Nicolai model were first suggested by GPT Astra.
++ In the language of Corollary 15, the weight $mu$ consists of $n$ conserved charges of the periodic Nicolai model, and Theorem 1 says that for fixed values of these charges all states of energy zero have the same number of fermions. For the interpretation of the complex of any two-step nilpotent Lie algebra as supersymmetric quantum mechanics see @aldiqma.
++ On 24 December 2026 we searched arXiv, Zenodo, GitHub, the web and the literature on the Nicolai model for earlier answers to the two questions and for formulas as in Theorems 13 and 14, and found none. We may have missed some.
++ The mathematics and the code were developed with AI assistance. The formula in Theorem 13 and the relation to the Nicolai model were first suggested by GPT Astra, which also asked for the refinement by degree.
 
 #set text(size: 9.6pt)
 #bibliography("refs.yml", title: "References", style: "ieee")
